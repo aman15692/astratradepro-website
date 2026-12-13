@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; connect-src 'self' https:;" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E" />
+<meta name="referrer" content="no-referrer" />
+<title>AstraTrade Pro — Indian Stocks, ETFs &amp; F&amp;O Trading Desk | Native Android App</title>
+<style>
+  :root {
+    --bg: #040710;
+    --bg-2: #080e1d;
+    --card: #0e1629;
+    --card-2: #141f38;
+    --card-hi: #1a2947;
+    --border: #1d2c4a;
+    --border-hi: #2f4673;
+    --text: #f8fafc;
+    --text-2: #cbd5e1;
+    --muted: #8296b8;
+    --accent: #38bdf8;
+    --indigo: #6366f1;
+    --green: #10b981;
+    --red: #f43f5e;
+    --amber: #f59e0b;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.55; overflow-x: hidden; }
+  .num { font-variant-numeric: tabular-nums; }
+  a { color: inherit; text-decoration: none; }
+
+  .orb-wrap { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.22; animation: floatOrb 16s ease-in-out infinite alternate; }
+  .orb-1 { width: 520px; height: 520px; top: -140px; left: -120px; background: #0ea5e9; }
+  .orb-2 { width: 480px; height: 480px; top: 18%; right: -140px; background: #6366f1; animation-delay: -5s; }
+  .orb-3 { width: 420px; height: 420px; bottom: -120px; left: 32%; background: #10b981; animation-delay: -9s; opacity: 0.14; }
+  @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(35px, 28px) scale(1.08); } }
+
+  .reveal { opacity: 1; transform: none; transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1); }
+  html.js-ready .reveal { opacity: 0; transform: translateY(20px); }
+  html.js-ready .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .ticker-bar { position: relative; z-index: 120; background: #060b17; border-bottom: 1px solid var(--border); overflow: hidden; white-space: nowrap; padding: 7px 0; font-size: 12px; }
+  .ticker-track { display: inline-flex; gap: 34px; animation: marquee 28s linear infinite; }
+  .ticker-track:hover { animation-play-state: paused; }
+  .tk-item { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border-hi);
+    background: var(--card-2); color: var(--text); font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: transform 0.16s, border-color 0.16s, background 0.16s, box-shadow 0.16s; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent); background: var(--card-hi); transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: linear-gradient(135deg, #0ea5e9, #4f46e5); border-color: #38bdf8; color: #fff; box-shadow: 0 10px 26px rgba(14,165,233,0.32); }
+  .btn-primary:hover { box-shadow: 0 14px 34px rgba(14,165,233,0.45); filter: brightness(1.07); }
+  .btn-success { background: linear-gradient(135deg, #059669, #10b981); border-color: #34d399; color: #fff; }
+  .btn-danger { background: linear-gradient(135deg, #be123c, #e11d48); border-color: #fb7185; color: #fff; }
+  .btn-warn { background: #b45309; border-color: #f59e0b; color: #fff; }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+  .btn-lg { padding: 13px 24px; font-size: 15px; border-radius: 12px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid var(--border);
+    background: rgba(14,22,41,0.9); white-space: nowrap;
+  }
+  .b-green { color: var(--green); border-color: rgba(16,185,129,0.42); background: rgba(16,185,129,0.12); }
+  .b-blue { color: var(--accent); border-color: rgba(56,189,248,0.42); background: rgba(56,189,248,0.12); }
+  .b-amber { color: var(--amber); border-color: rgba(245,158,11,0.42); background: rgba(245,158,11,0.12); }
+  .b-red { color: var(--red); border-color: rgba(244,63,94,0.42); background: rgba(244,63,94,0.12); }
+  .b-purple { color: var(--purple); border-color: rgba(167,139,250,0.42); background: rgba(167,139,250,0.12); }
+
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1.5s infinite; display: inline-block; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.75); } 70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+
+  #publicSite { position: relative; z-index: 2; }
+  #dryDemoApp { display: none; position: relative; z-index: 2; min-height: 100vh; }
+
+  .nav { position: sticky; top: 0; z-index: 100; background: rgba(4, 7, 16, 0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .logo-box {
+    width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #fff;
+    box-shadow: 0 6px 22px rgba(14,165,233,0.38);
+  }
+  .brand-name { font-size: 16.5px; font-weight: 900; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.7px; }
+  .nav-links { display: flex; align-items: center; gap: 20px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+  .nav-links a:hover { color: #fff; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .user-pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px;
+    border-radius: 999px; background: var(--card-2); border: 1px solid var(--border-hi);
+    cursor: pointer; transition: 0.16s;
+  }
+  .user-pill:hover { border-color: var(--accent); background: var(--card-hi); }
+  .user-av {
+    width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; color: #fff;
+  }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 72px 0; }
+  .sec-head { text-align: center; max-width: 740px; margin: 0 auto 40px; }
+  .sec-title { font-size: 35px; font-weight: 900; letter-spacing: -0.8px; margin: 10px 0; line-height: 1.15; }
+  .sec-sub { color: var(--muted); font-size: 15.5px; }
+
+  /* Logged-in Account Hub Banner on Website (Same Page!) */
+  #memberHubSection { display: none; padding: 26px 0 8px; }
+  .member-hub {
+    background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(99,102,241,0.10), rgba(14,22,41,0.96));
+    border: 1.5px solid rgba(56,189,248,0.45); border-radius: 20px; padding: 22px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  .mh-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+  .mh-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* Hero */
+  .hero { padding: 56px 0 52px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 38px; align-items: center; }
+  .hero h1 { font-size: 46px; font-weight: 900; line-height: 1.1; letter-spacing: -1.2px; margin: 16px 0; }
+  .grad-txt {
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399, #38bdf8);
+    background-size: 220% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: gradFlow 5s linear infinite;
+  }
+  @keyframes gradFlow { to { background-position: 220% center; } }
+  .hero p { font-size: 16px; color: var(--text-2); margin-bottom: 24px; max-width: 560px; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 11px; margin-bottom: 24px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .hs-v { font-size: 20px; font-weight: 900; color: #fff; }
+  .hs-l { font-size: 11px; color: var(--muted); }
+
+  /* Slider */
+  .slider-shell {
+    background: linear-gradient(180deg, #101930, #090f1f); border: 1.5px solid var(--border-hi); border-radius: 22px; padding: 16px;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.72), 0 0 0 1px rgba(56,189,248,0.14); overflow: hidden;
+  }
+  .sl-tabs { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .sl-tabs::-webkit-scrollbar { display: none; }
+  .sl-tab { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .sl-tab.active { background: linear-gradient(135deg, #0ea5e9, #4f46e5); border-color: #38bdf8; color: #fff; }
+  .sl-viewport { overflow: hidden; border-radius: 14px; }
+  .sl-track { display: flex; transition: transform 0.5s cubic-bezier(.22,1,.36,1); }
+  .sl-slide { min-width: 100%; padding: 4px; }
+  .sl-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .sl-dots { display: flex; gap: 6px; align-items: center; }
+  .sl-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--border-hi); cursor: pointer; transition: 0.22s; }
+  .sl-dot.active { width: 24px; background: var(--accent); }
+
+  .app-mock-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 13px; padding: 13px; margin-bottom: 9px; }
+  .tf-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 8px 0; }
+  .tf-b { text-align: center; padding: 5px 2px; border-radius: 7px; font-size: 9.5px; font-weight: 800; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.45); color: #6ee7b7; }
+  .tf-b.bear { background: rgba(244,63,94,0.14); border-color: rgba(244,63,94,0.45); color: #fda4af; }
+  .tf-b.flat { background: rgba(130,150,184,0.12); border-color: var(--border); color: var(--muted); }
+  .meta-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 7px; }
+  .meta-tile { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+  .meta-k { font-size: 9px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .meta-v { font-size: 12px; font-weight: 800; margin-top: 1px; }
+  .oc-row { display: grid; grid-template-columns: 1fr 78px 1fr; align-items: center; gap: 6px; padding: 5px 6px; border-bottom: 1px solid rgba(30,45,74,0.55); font-size: 11px; }
+  .oc-row.atm { background: rgba(56,189,248,0.13); border: 1px solid rgba(56,189,248,0.4); border-radius: 8px; }
+  .oc-ce { height: 12px; border-radius: 4px 0 0 4px; background: linear-gradient(90deg, rgba(244,63,94,0.22), rgba(244,63,94,0.88)); }
+  .oc-pe { height: 12px; border-radius: 0 4px 4px 0; background: linear-gradient(90deg, rgba(16,185,129,0.88), rgba(16,185,129,0.22)); }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .feat-card { background: linear-gradient(180deg, rgba(20,31,56,0.7), rgba(14,22,41,0.96)); border: 1px solid var(--border); border-radius: 17px; padding: 24px; transition: 0.22s; }
+  .feat-card:hover { border-color: rgba(56,189,248,0.55); transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+  .feat-ic { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 14px; background: linear-gradient(135deg, rgba(14,165,233,0.2), rgba(99,102,241,0.2)); border: 1px solid rgba(56,189,248,0.35); color: var(--accent); font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .feat-card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 7px; }
+  .feat-card p { font-size: 13px; color: var(--muted); }
+
+  .sec-vault-banner { background: linear-gradient(135deg, rgba(16,185,129,0.09), rgba(14,165,233,0.10), rgba(99,102,241,0.12)); border: 1.5px solid rgba(16,185,129,0.42); border-radius: 22px; padding: 32px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; align-items: center; }
+
+  .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; transition: 0.22s; }
+  .price-card:hover { transform: translateY(-5px); border-color: var(--border-hi); }
+  .price-card.pop { background: linear-gradient(180deg, rgba(167,139,250,0.15), #0e1629 48%); border: 1.5px solid var(--purple); box-shadow: 0 24px 60px rgba(139,92,246,0.18); }
+  .price-val { font-size: 40px; font-weight: 900; letter-spacing: -1.2px; margin: 14px 0 4px; }
+  .price-list { list-style: none; margin: 16px 0 22px; display: flex; flex-direction: column; gap: 9px; font-size: 12.8px; color: var(--text-2); }
+  .price-list li.yes::before { content: "✓ "; color: var(--green); font-weight: 900; }
+  .price-list li.no { color: var(--muted); }
+  .price-list li.no::before { content: "✕ "; color: var(--red); font-weight: 900; }
+
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 13.5px; margin-bottom: 12px; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  footer { border-top: 1px solid var(--border); padding: 38px 0; color: var(--muted); font-size: 12.5px; background: var(--bg-2); }
+
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(3,6,14,0.86); backdrop-filter: blur(10px); z-index: 2500; align-items: center; justify-content: center; padding: 18px; }
+  .modal-bg.show { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal-box { background: #0e1629; border: 1.5px solid var(--border-hi); border-radius: 20px; max-width: 480px; width: 100%; padding: 26px; box-shadow: 0 28px 80px rgba(0,0,0,0.85); max-height: 92vh; overflow-y: auto; }
+  .tab-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; margin-bottom: 16px; }
+  .tab-btn { padding: 8px; border-radius: 8px; border: none; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--card-2); color: #fff; }
+
+  /* INTERACTIVE DRY DEMO + OWNER WORKSPACE */
+  .app-shell { display: flex; min-height: 100vh; }
+  .app-side { width: 248px; min-width: 248px; background: var(--bg-2); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 16px 12px; position: sticky; top: 0; height: 100vh; }
+  .app-nav-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; margin-bottom: 4px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text-2); font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; transition: 0.15s; }
+  .app-nav-btn:hover { background: var(--card); color: #fff; }
+  .app-nav-btn.active { background: linear-gradient(90deg, rgba(14,165,233,0.22), rgba(99,102,241,0.14)); border-color: rgba(56,189,248,0.45); color: #fff; }
+  .app-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .app-top { min-height: 60px; background: rgba(8,14,29,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 8px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; position: sticky; top: 0; z-index: 50; }
+  .app-content { padding: 20px 22px 44px; max-width: 1360px; width: 100%; margin: 0 auto; }
+  .app-view { display: none; animation: viewIn 0.25s ease; }
+  .app-view.active { display: block; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .kpi-l { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-v { font-size: 19px; font-weight: 900; margin-top: 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border-hi); font-size: 12px; font-weight: 700; cursor: pointer; }
+  .chip.on { background: rgba(14,165,233,0.18); border-color: var(--accent); color: #fff; }
+  .ohlc-bar { display: flex; flex-wrap: wrap; gap: 14px; padding: 9px 13px; border-radius: 10px; background: #070c18; border: 1px solid var(--border); margin-bottom: 10px; font-size: 12px; }
+
+  .toast { position: fixed; bottom: 22px; right: 22px; z-index: 4000; background: #0e1629; border: 1.5px solid var(--accent); border-radius: 13px; padding: 13px 17px; font-size: 13px; font-weight: 700; color: #fff; box-shadow: 0 18px 50px rgba(0,0,0,0.8); display: none; max-width: 420px; }
+  .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+  .mob-app-bar { display: none; }
+  @media (max-width: 960px) {
+    .hero-grid, .grid-3, .grid-2, .sec-vault-banner, .kpi-row, .mh-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 33px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .app-side { display: none; }
+    .mob-app-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 14px; background: var(--bg-2); border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb-wrap">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ==================== MAIN WEBSITE ==================== -->
+<div id="publicSite">
+  <div class="ticker-bar num">
+    <div class="ticker-track" id="marqueeTrack"></div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <div class="logo-box">AT</div>
+        <div>
+          <div class="brand-name">AstraTrade Pro</div>
+          <div class="brand-sub">Zero-Ad • Zero-Data • Analytics Desk</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#preview">App Preview</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Plans</a>
+        <a href="/guide.html">User Guide</a>
+        <a href="#android">Download App</a>
+        <a href="#contact">Support</a>
+      </nav>
+      <div class="nav-actions" id="navGuestActions">
+        <button class="btn btn-sm" onclick="openAuth('login')">Sign In</button>
+        <button class="btn btn-sm btn-primary" onclick="openAuth('signup')">Sign Up Free</button>
+      </div>
+      <div class="nav-actions" id="navMemberActions" style="display:none;">
+        <button class="btn btn-sm btn-success" onclick="openDryDemo('desk')">Dry Demo</button>
+        <div class="user-pill" onclick="scrollToMemberHub()" title="View My Account & Plan">
+          <span class="user-av" id="navUserAv">T</span>
+          <span style="font-size:12.5px; font-weight:800;" id="navUserName">Trader</span>
+          <span class="badge b-amber" id="navPlanBadge" style="font-size:10px; padding:2px 8px;">STARTER</span>
+        </div>
+        <button class="btn btn-sm" onclick="signOutUser()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGGED-IN MEMBER ACCOUNT HUB (STAYS ON THE SAME PAGE AFTER SIGN IN!) -->
+  <section id="memberHubSection">
+    <div class="container">
+      <div class="member-hub">
+        <div class="mh-top">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge b-green"><span class="pulse"></span> SIGNED IN</span>
+              <span class="badge b-blue" id="hubPlanBadge">STARTER</span>
+            </div>
+            <h2 style="font-size:22px; font-weight:900; margin-top:6px;">Welcome, <span id="hubUserName">Trader</span></h2>
+            <div style="font-size:12.5px; color:var(--muted);" id="hubUserEmail">you@example.com</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-success" onclick="openDryDemo('desk')">Open Interactive Dry Demo &rarr;</button>
+            <button class="btn btn-primary" onclick="downloadAndroidApk()">Download Android APK</button>
+            <a class="btn" href="/guide.html">User &amp; Broker Guide</a>
+          </div>
+        </div>
+
+        <div class="mh-grid">
+          <div class="kpi">
+            <div class="kpi-l">Your Active Plan</div>
+            <div class="kpi-v" id="hubPlanName">Starter</div>
+            <div style="font-size:11px; color:var(--muted);" id="hubPlanDesc">Paper Mode Only</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">License Key Status</div>
+            <div class="kpi-v" style="font-size:13.5px; font-family:monospace; color:var(--green);" id="hubKeyVal">FREE STARTER</div>
+            <div style="font-size:11px; color:var(--muted);">Use the same key in Android APK</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Activate License Key</div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <input id="hubLicInput" placeholder="ATRD-PRO-... / ATRD-ENT-..." style="margin:0; padding:6px 8px; font-size:12px;" />
+              <button class="btn btn-sm btn-success" onclick="activateHubLicense()">Activate</button>
+            </div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-l">Upgrade Your Plan</div>
+            <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="openPurchase('PRO')">Get Pro Trader</button>
+              <button class="btn btn-sm btn-success" onclick="openPurchase('ENTERPRISE')">Get Enterprise</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO + INTERACTIVE 5-SCREEN APP PREVIEW -->
+  <section class="hero" id="preview">
+    <div class="container hero-grid">
+      <div class="reveal in">
+        <span class="badge b-green" id="heroBillingPill"><span class="pulse"></span> SELF-DIRECTED ANALYTICS • ZERO ADS • ZERO DATA TRACKING</span>
+        <h1>Trade Indian <span class="grad-txt">Stocks, ETFs &amp; F&amp;O</span> With Institutional Precision.</h1>
+        <p>Run the complete 6-Timeframe Radar, Live NSE v3 Option Chain OI, Candlestick Pattern Reader, Time Machine Monte Carlo Odds, and Astra Co-Pilot Discipline locally on your <b>Native Android App</b>.</p>
+        <div class="hero-btns">
+          <button class="btn btn-lg btn-primary" onclick="openAuth('signup')">Sign Up Free &rarr;</button>
+          <button class="btn btn-lg btn-success" onclick="openDryDemo('desk')">Explore Interactive Dry Demo</button>
+          <a href="#pricing" class="btn btn-lg">Compare Plans</a>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hs-v">Starter</div><div class="hs-l">Free Paper Mode</div></div>
+          <div><div class="hs-v">Pro Trader</div><div class="hs-l">Core Live Index F&amp;O</div></div>
+          <div><div class="hs-v">Enterprise</div><div class="hs-l">All Institutional Modules</div></div>
+          <div><div class="hs-v">0 Ads</div><div class="hs-l">100% Local Encrypted</div></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 5-SCREEN PREVIEW SLIDER -->
+      <div class="slider-shell reveal in">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="badge b-blue"><span class="pulse"></span> APP SCREENSHOT PREVIEW</span>
+          <span class="num" style="font-size:11px; color:var(--muted);" id="heroClock">IST LIVE</span>
+        </div>
+
+        <div class="sl-tabs" id="heroSlTabs">
+          <button class="sl-tab active" onclick="goSlide(0)">1. 6-TF Radar</button>
+          <button class="sl-tab" onclick="goSlide(1)">2. Live Chart</button>
+          <button class="sl-tab" onclick="goSlide(2)">3. Order Ticket &amp; SL</button>
+          <button class="sl-tab" onclick="goSlide(3)">4. Option Chain OI</button>
+          <button class="sl-tab" onclick="goSlide(4)">5. Encrypted Vault</button>
+        </div>
+
+        <div class="sl-viewport">
+          <div class="sl-track" id="heroSlTrack">
+            <div class="sl-slide">
+              <div class="app-mock-card" style="background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(99,102,241,0.14)); border-color:rgba(56,189,248,0.4);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <span style="font-size:12px;">Discipline <b style="color:var(--green);">92/100</b> <span class="badge b-green" style="font-size:9px; padding:1px 6px;">ELITE</span></span>
+                  <span style="font-size:11.5px; color:var(--accent);">Patience Streak: <b>5 Days</b></span>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-2); margin-top:4px;">Stay disciplined — only take high-confluence A+ setups with defined Stop-Loss.</div>
+              </div>
+              <div class="app-mock-card" style="border-color:rgba(16,185,129,0.5);">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div><b style="font-size:15px;">NIFTY</b> <span class="badge b-green" style="font-size:9.5px;">APPROVED 86/100</span></div>
+                  <div class="num" style="font-weight:800;">25,936.25 <span style="color:var(--green); font-size:11.5px;">(+0.84%)</span></div>
+                </div>
+                <div class="tf-strip">
+                  <div class="tf-b">1m<br/>BULL</div><div class="tf-b">2m<br/>BULL</div><div class="tf-b">3m<br/>BULL</div>
+                  <div class="tf-b">5m<br/>BULL</div><div class="tf-b">15m<br/>BULL</div><div class="tf-b">30m<br/>BULL</div>
+                </div>
+                <div class="meta-2">
+                  <div class="meta-tile"><div class="meta-k">3m Sniper</div><div class="meta-v">Micro BOS Breakout</div></div>
+                  <div class="meta-tile"><div class="meta-k">VWAP / Dist</div><div class="meta-v num">25,792.40 (1.18x)</div></div>
+                  <div class="meta-tile"><div class="meta-k">PCR / MaxPain</div><div class="meta-v num">1.14 / 25,900</div></div>
+                  <div class="meta-tile"><div class="meta-k">15m CoI Flow</div><div class="meta-v" style="color:var(--green);">PUT_WRITING_BULL</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sl-slide">
+              <div class="app-mock-card" style="padding:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+                  <b style="font-size:13px;">NIFTY (5m) • Supertrend + VWAP + EMA 9/21</b>
+                  <span class="badge b-green" style="font-size:9.5px;">BULLISH ENGULFING</span>
+                </div>
+                <canvas id="heroMiniChart" style="width:100%; height:185px; display:block; background:#050912; border-radius:9px; border:1px solid var(--border);"></canvas>
+                <div class="meta-2" style="margin-top:8px;">
+                  <div class="meta-tile" style="border-left:3px solid var(--green);"><div class="meta-k">Chart Formation</div><div class="meta-v">Ascending Triangle</div></div>
+                  <div class="meta-tile" style="border-left:3px solid var(--accent);"><div class="meta-k">RSI / ADX</div><div class="meta-v num">64.8 / 38.4</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sl-slide">
+              <div class="app-mock-card" style="border-color:var(--accent);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+                  <b style="font-size:13.5px;">1-Click Signal — NIFTY26D1525900CE</b>
+                  <span class="badge b-green num" style="font-size:9.5px;">LIVE • ₹165.70</span>
+                </div>
+                <div class="meta-2">
+                  <div class="meta-tile"><div class="meta-k">Locked Entry</div><div class="meta-v num" style="color:var(--accent);">₹165.70</div></div>
+                  <div class="meta-tile"><div class="meta-k">Stop-Loss (Auto)</div><div class="meta-v num" style="color:var(--red);">₹132.55</div></div>
+                  <div class="meta-tile"><div class="meta-k">Target 2 / GTT</div><div class="meta-v num" style="color:var(--green);">₹235.30</div></div>
+                  <div class="meta-tile"><div class="meta-k">Reward : Risk</div><div class="meta-v num" style="color:var(--green);">1 : 2.10</div></div>
+                </div>
+                <div style="margin-top:8px; padding:8px 10px; border-radius:9px; background:rgba(99,102,241,0.12); border:1px solid rgba(99,102,241,0.4); font-size:11.5px;">
+                  <b style="color:var(--purple);">Time Machine (Enterprise — 4,000 paths):</b> <b style="color:var(--green);">STRONG EDGE (+0.74R)</b><br/>
+                  <span class="num" style="color:var(--text-2);">Target Hit: 55.7% • Stop Hit: 42.9% • Open: 1.4%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sl-slide">
+              <div class="app-mock-card" style="padding:11px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <b style="font-size:13px;">NSE v3 Option Chain OI Mirror (NIFTY)</b>
+                  <span class="badge b-green num" style="font-size:9.5px;">PCR 1.14 • BULLISH</span>
+                </div>
+                <div id="heroOcPreview"></div>
+              </div>
+            </div>
+
+            <div class="sl-slide">
+              <div class="app-mock-card" style="border-color:rgba(16,185,129,0.5);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <b style="font-size:13.5px;">100% Local Encrypted Broker Vault</b>
+                  <span class="badge b-green" style="font-size:9.5px;">100% ON-DEVICE</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-2); line-height:1.58;">
+                  Your broker API keys, secrets, and daily tokens stay encrypted locally on your Android device using <b>PBKDF2-SHA256 + Authenticated Encrypt-then-MAC</b>. We never store, track, or see your credentials.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sl-controls">
+          <button class="btn btn-sm" onclick="stepSlide(-1)">&lsaquo; Prev</button>
+          <div class="sl-dots" id="heroSlDots"></div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" id="autoSlideBtn" onclick="toggleAutoSlide()">Pause</button>
+            <button class="btn btn-sm" onclick="stepSlide(1)">Next &rsaquo;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY & SECURITY -->
+  <section class="section" id="security" style="padding-top:20px;">
+    <div class="container">
+      <div class="sec-vault-banner reveal">
+        <div>
+          <span class="badge b-green">PRIVACY-FIRST • ZERO ADS • LOCAL ENGINE</span>
+          <h2 class="sec-title" style="text-align:left; font-size:29px;">Your Keys Stay on Your Device. Zero Data Collected.</h2>
+          <p style="color:var(--text-2); margin-bottom:14px;">The actual AstraTrade Pro trading engine runs locally inside your Native Android App. No third-party servers ever touch your broker API keys or trades.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <span class="badge b-blue">PBKDF2-SHA256 Hashing</span>
+            <span class="badge b-green">Local Encrypted Vault</span>
+            <span class="badge b-purple">Brute-Force Lockout (5x)</span>
+            <span class="badge b-amber">1-Click Vault Scrub</span>
+          </div>
+        </div>
+        <div class="panel" style="margin:0; background:rgba(8,14,29,0.9);">
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--text-2);">
+            <div>🛡️ <b>Local-Only Storage:</b> Broker keys &amp; access tokens are encrypted directly on your Android device.</div>
+            <div>🚫 <b>Zero Ads &amp; Zero Trackers:</b> No ad banners, no tracking pixels, and zero data monetization.</div>
+            <div>🔐 <b>Simple 1-Key Activation:</b> Purchase once, enter your email-bound lifetime key in the Android APK, and start trading.</div>
+            <div>⚡ <b>Manual 1-Click Control:</b> Every order waits for your explicit 1-click confirmation—no unattended auto-execution for public users.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="badge b-purple">COMPLETE TRADING TOOLKIT</span>
+        <h2 class="sec-title">Built for Focused Indian F&amp;O &amp; Equity Traders</h2>
+        <p class="sec-sub">Start with core Index F&amp;O execution on Pro Trader, or unlock the full institutional suite on Enterprise Desk.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feat-card reveal"><div class="feat-ic">6x</div><h3>6-Timeframe Radar (1m–30m)</h3><p>Top-down 30m &amp; 15m structure, 5m VWAP/EMA value, 1m–3m price-action triggers, heavyweight breadth &amp; India VIX monitoring.</p></div>
+        <div class="feat-card reveal"><div class="feat-ic">OI</div><h3>Live NSE v3 Option Chain Mirror</h3><p>Strike-by-strike Call Resistance vs. Put Support OI bars, real-time PCR, Max Pain, Black-Scholes Greeks &amp; 15m Change-in-OI flow.</p></div>
+        <div class="feat-card reveal"><div class="feat-ic">⚡</div><h3>Reviewable Order Ticket + Broker SL</h3><p>Editable Entry/SL/Target limit tickets with automatic Broker SL (MIS), Zerodha GTT OCO (NRML/CNC), 3m Structural Trail &amp; Hedged Spreads.</p></div>
+        <div class="feat-card reveal"><div class="feat-ic">📈</div><h3>Interactive Charts &amp; Pattern Reader</h3><p>Live 1m–30m candlesticks with toggleable Supertrend, Bollinger Bands, VWAP, Volume SMA, RSI/MACD sub-pane, Swing S/R, Double Top/Bottom &amp; Triangles.</p></div>
+        <div class="feat-card reveal"><div class="feat-ic">🔐</div><h3>9-Broker Local Encrypted Vault</h3><p>Connect Zerodha Kite, Upstox, Dhan, Angel One (TOTP), Groww, 5paisa, Sahi, Fyers or Custom Webhook (up to 5 brokers on Enterprise) with local PBKDF2 encryption.</p></div>
+        <div class="feat-card reveal"><div class="feat-ic">🛡️</div><h3>Astra Co-Pilot &amp; Risk Firewall</h3><p>Personal Pre-Trade Rule Checker, Discipline Score, Patience Streak, Anti-Revenge Cool-Down Lock, Daily Loss Cap &amp; 1-Tap Kill Switch.</p></div>
+        <div class="feat-card reveal"><div class="feat-ic">🎲</div><h3>Time Machine &amp; Strategy Lab</h3><p>4,000-path Monte Carlo probability simulator + 5-Day Walk-Forward MTF Backtester modeled with exact April 2026 Zerodha/NSE brokerage &amp; STT.</p></div>
+        <div class="feat-card reveal"><div class="feat-ic">🔍</div><h3>Screener &amp; NSE Institutional Intel</h3><p>Custom Stock/ETF/F&amp;O Screener (Delivery %, ADX, RSI, VWAP) plus live NSE Bulk &amp; Block Deals, Corporate Filings, Holiday Calendar &amp; ASM/GSM Surveillance guard.</p></div>
+        <div class="feat-card reveal"><div class="feat-ic">📊</div><h3>Price Alerts &amp; SQLite Journal</h3><p>Instant Android push notifications for custom price/% moves &amp; sudden market spikes, plus a persistent 30-day SQLite expectancy &amp; slippage journal.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEAR 3-TIER PLANS (STARTER FREE vs PRO MINIMAL LIVE vs ENTERPRISE ALL FEATURES) -->
+  <section class="section" id="pricing" style="background:var(--bg-2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="badge b-amber" id="pricingTopBadge">TRANSPARENT PRICING • NO HIDDEN FEES</span>
+        <h2 class="sec-title">Simple, Transparent Plans.</h2>
+        <p class="sec-sub">Try risk-free on Starter, start live Index F&amp;O on Pro Trader, or unlock every institutional module on Enterprise Desk.</p>
+      </div>
+
+      <div class="grid-3">
+        <!-- STARTER ₹0 -->
+        <div class="price-card reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Starter</h3><span class="badge">PAPER MODE</span></div>
+          <div class="price-val num">₹0 <span style="font-size:13px; color:var(--muted); font-weight:600;">/ forever</span></div>
+          <p style="font-size:12.5px; color:var(--muted);">Learn and test the interface in 100% Paper Mode with zero real-money risk.</p>
+          <ul class="price-list">
+            <li class="yes">Native Android APK Included</li>
+            <li class="yes">100% Paper Trading Mode</li>
+            <li class="yes">Core 4 Index Watchlist (NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY)</li>
+            <li class="yes">Basic Live Charts (EMA + VWAP) &amp; 6-TF Radar</li>
+            <li class="yes">Zero Ads &amp; Zero Data Collection</li>
+            <li class="no">No Live Brokerage Account Connectivity</li>
+            <li class="no">No Live Real-Money Execution</li>
+            <li class="no">No Screener, Backtester or Time Machine</li>
+          </ul>
+          <button class="btn" style="margin-top:auto;" onclick="openAuth('signup')">Start Free (Paper Mode)</button>
+        </div>
+
+        <!-- PRO TRADER ₹1,499 (ESSENTIAL MINIMAL LIVE TIER) -->
+        <div class="price-card reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Pro Trader</h3><span class="badge b-blue">ESSENTIAL LIVE</span></div>
+          <div class="price-val num"><span id="priceProVal">₹399</span> <span id="priceProCycle" style="font-size:13px; color:var(--accent); font-weight:700;">/ month</span></div>
+          <p style="font-size:12.5px; color:var(--text-2);">Minimal, focused live execution tier for core Index F&amp;O single-leg traders.</p>
+          <ul class="price-list">
+            <li class="yes"><b>LIVE + Paper Mode</b> (Manual Review &amp; Approval Ticket)</li>
+            <li class="yes"><b>1 Broker Account</b> (Zerodha, 5paisa, Dhan, Upstox, Angel One, Groww, Sahi, Fyers)</li>
+            <li class="yes">Core Index F&amp;O Only (Single-Leg MIS / NRML)</li>
+            <li class="yes">Auto Broker SL Protection</li>
+            <li class="yes">6-TF Radar, Live Charts &amp; Basic Option Chain</li>
+            <li class="no">No NSE Cash Equities / Stock F&amp;O / ETFs</li>
+            <li class="no">No Custom Screener, Backtester or Forecast</li>
+            <li class="no">No Time Machine Odds, Hedged Spreads, GTT OCO or Bulk Deals</li>
+          </ul>
+          <button class="btn btn-primary" id="btnBuyPro" style="margin-top:auto;" onclick="openPurchase('PRO')">Buy Pro Trader — ₹399/mo</button>
+        </div>
+
+        <!-- ENTERPRISE DESK ₹3,999 (ALL FEATURES UNLOCKED) -->
+        <div class="price-card pop reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Enterprise Desk</h3><span class="badge b-purple">ALL FEATURES</span></div>
+          <div class="price-val num"><span id="priceEntVal">₹599</span> <span id="priceEntCycle" style="font-size:13px; color:var(--purple); font-weight:700;">/ month</span></div>
+          <p style="font-size:12.5px; color:var(--text-2);">Every institutional feature unlocked across all Indian market segments.</p>
+          <ul class="price-list">
+            <li class="yes"><b>ALL Institutional Features Unlocked</b></li>
+            <li class="yes"><b>All Indian Markets:</b> Index F&amp;O + Stock F&amp;O + NSE Stocks (CNC/MIS) + ETFs (Unlimited Watchlist)</li>
+            <li class="yes"><b>Up to 5 Broker Accounts</b> + Custom Webhook Bridge</li>
+            <li class="yes">Automated <b>Multi-Leg Hedged Spreads</b> + <b>Zerodha GTT OCO</b> + True 3m Structural Trail</li>
+            <li class="yes"><b>Time Machine</b> (4,000-Path Monte Carlo Odds) + <b>Astra Co-Pilot</b> Rule Checker</li>
+            <li class="yes"><b>Custom Stock &amp; F&amp;O Screener</b> + <b>Walk-Forward Strategy Lab Backtester</b></li>
+            <li class="yes"><b>30-Day SQLite Trade Journal</b> + <b>NSE Bulk/Block Deals &amp; Filings</b></li>
+            <li class="yes">Classical Chart Formations, Candlestick Patterns &amp; Unlimited Price Alerts</li>
+          </ul>
+          <button class="btn btn-success" id="btnBuyEnt" style="margin-top:auto;" onclick="openPurchase('ENTERPRISE')">Buy Enterprise Desk — ₹599/mo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANDROID DOWNLOAD -->
+  <section class="section" id="android">
+    <div class="container grid-2 reveal" style="align-items:center;">
+      <div>
+        <span class="badge b-green" id="apkVerBadge">NATIVE ANDROID APK v12.6</span>
+        <h2 class="sec-title" style="text-align:left;">How to Start in 3 Simple Steps</h2>
+        <p style="color:var(--text-2); margin-bottom:18px;">Download the Native Android App on your phone, sign up to start risk-free in Paper Mode, and activate your license key whenever you are ready to connect your broker.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnDownloadApkMain" onclick="downloadAndroidApk()">Download Android APK (v12.6)</button>
+          <a class="btn" href="/guide.html">Read Setup &amp; 9-Broker Guide &rarr;</a>
+          <button class="btn btn-success" onclick="openDryDemo('desk')">Try Interactive Dry Demo</button>
+        </div>
+      </div>
+      <div class="panel" style="margin:0;">
+        <h3 style="margin-bottom:10px;">Simple 3-Step Onboarding</h3>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--text-2);">
+          <div><b>1. Sign Up Here &amp; Download APK:</b> Create your account on this page and install the Android APK on your phone.</div>
+          <div><b>2. Log In &amp; Test in Paper Mode:</b> Log in inside the Android app—it opens safely in Paper Mode (Starter) so you can explore risk-free.</div>
+          <div><b>3. Activate Pro or Enterprise Anytime:</b> Choose a plan, receive your email-bound key (<code>ATRD-PRO-...</code> or <code>ATRD-ENT-...</code>) from <code>activation@astratradepro.in</code>, and activate it inside the Android app.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & SUPPORT TICKET DESK (ALL 5 OFFICIAL @ASTRATRADEPRO.IN DESKS) -->
+  <section class="section" id="contact" style="background:var(--bg-2); border-top:1px solid var(--border);">
+    <div class="container grid-2 reveal">
+      <div>
+        <span class="badge b-blue">DEDICATED SUPPORT &amp; TICKET DESK</span>
+        <h2 class="sec-title" style="text-align:left;">Need Help Before or After Buying?</h2>
+        <p style="color:var(--muted); margin-bottom:16px;">Use our free floating <b>AI Help Assistant</b> for instant answers, read the <a href="/guide.html" style="color:var(--accent); text-decoration:underline;">User &amp; 9-Broker Setup Guide</a>, or raise a tracked ticket routed straight to the right team:</p>
+        <div class="panel" style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+          <div><b>Technical &amp; Broker Support:</b> <span id="contactEmailTxt" style="color:var(--accent); font-family:monospace;">support@astratradepro.in</span></div>
+          <div><b>Automated License Keys:</b> <span style="color:var(--green); font-family:monospace;">activation@astratradepro.in</span></div>
+          <div><b>Billing, Invoices &amp; Refunds:</b> <span style="color:var(--amber); font-family:monospace;">billing@astratradepro.in</span></div>
+          <div><b>General Inquiries &amp; Feedback:</b> <span style="color:var(--purple); font-family:monospace;">contact@astratradepro.in</span></div>
+          <div><b>Compliance &amp; Escalations:</b> <span style="color:#fda4af; font-family:monospace;">admin@astratradepro.in</span></div>
+          <div style="font-size:11.5px; color:var(--muted); border-top:1px solid var(--border); padding-top:8px; margin-top:4px;"><b>Privacy Guarantee:</b> Your tickets and messages are used strictly to resolve your query — never shared or sold.</div>
+        </div>
+      </div>
+      <form class="panel" id="contactTicketForm" onsubmit="submitContact(event)">
+        <h3 style="margin-bottom:12px;">Raise a Support Ticket</h3>
+        <label>Department / Topic</label>
+        <select id="cDept">
+          <option value="SUPPORT">Technical / Broker Setup (support@astratradepro.in)</option>
+          <option value="ACTIVATION">License Key / Activation Help (support@astratradepro.in)</option>
+          <option value="BILLING">Payment, Invoice or Refund (billing@astratradepro.in)</option>
+          <option value="GENERAL">General Inquiry / Demo (contact@astratradepro.in)</option>
+          <option value="LEGAL">SEBI / Legal / Security (admin@astratradepro.in)</option>
+        </select>
+        <label>Your Name</label>
+        <input id="cName" required placeholder="e.g. Your Full Name" />
+        <label>Account Email</label>
+        <input id="cEmail" type="email" required placeholder="you@example.com" />
+        <label>Broker Name or Razorpay Payment ID (Optional)</label>
+        <input id="cRef" placeholder="e.g. Zerodha / pay_XXXXXXXX" />
+        <label>Describe Your Question or Issue</label>
+        <textarea id="cMsg" rows="3" required placeholder="Tell us how we can help..."></textarea>
+        <button class="btn btn-primary" id="cSubmitBtn" type="submit" style="width:100%;">Create Support Ticket</button>
+        <div id="cTicketResult" style="display:none; margin-top:10px; padding:10px 12px; border-radius:9px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.45); font-size:12.5px; color:#d1fae5;"></div>
+      </form>
+    </div>
+
+    <div class="container" style="margin-top:26px;">
+      <div style="background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.42); border-radius:14px; padding:16px 18px; font-size:12.5px; color:var(--text-2); line-height:1.6;">
+        <b style="color:var(--amber); display:block; margin-bottom:4px;">SEBI 2026 &amp; NSE Retail Algorithmic Trading Disclosure (Circular NSE/INSP/77559)</b>
+        <span id="sebiDynamicNotice">AstraTrade Pro is self-directed technical analytics, charting, backtesting &amp; risk-discipline software. It is NOT a SEBI-registered Investment Adviser (RIA), Research Analyst (RA), or Stock Broker.</span>
+        Under SEBI's Retail Algorithmic Trading framework (effective April 1, 2026) and NSE Circular <code>NSE/INSP/77559</code> (November 20, 2026), broker API sessions require daily 2FA login, and client-side Static IP API access is permitted solely for eligible self-directed tech-savvy investors operating via compliant broker APIs and undertakings. All trading decisions and regulatory compliance remain strictly the user's responsibility.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div><b style="color:#fff;">AstraTrade Pro</b> — Zero-Ad, Zero-Data-Retention White-Box Trading Workbench.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; font-weight:700; color:var(--accent);">
+          <a href="/guide.html">User &amp; Broker Guide</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('terms')">Terms &amp; Conditions</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('privacy')">Privacy Policy</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('refund')">Refund &amp; Cancellation</a>
+          <a href="javascript:void(0)" onclick="openLegalModal('sebi')">SEBI &amp; Risk Disclosure</a>
+        </div>
+      </div>
+      <div style="font-size:11.5px; color:var(--muted); border-top:1px solid var(--border); padding-top:12px; line-height:1.55;">
+        <b>Strict Non-Liability Disclaimer:</b> AstraTrade Pro is a transparent white-box software tool only — <b>NOT</b> a SEBI-registered Investment Adviser (RIA), Research Analyst (RA), or Stock Broker. Neither the owner/developer nor the app is responsible for any trading losses, missed orders, slippage, broker API errors, or financial damages. Users are 100% responsible for safeguarding their API keys, secrets, tokens, and passwords; the owner/app bears zero liability if an account is hacked or compromised due to sharing credentials or unauthorized access.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== INTERACTIVE DRY DEMO & OWNER WORKSPACE ==================== -->
+<div id="dryDemoApp">
+  <div class="app-shell">
+    <aside class="app-side">
+      <div class="brand" style="padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:14px;" onclick="backToWebsite()">
+        <div class="logo-box">AT</div>
+        <div>
+          <div class="brand-name">AstraTrade Pro</div>
+          <div class="brand-sub" id="sidePlanLbl">STARTER</div>
+        </div>
+      </div>
+      <button class="app-nav-btn active" id="anav-desk" onclick="showAppView('desk')"><span>Command Desk</span><span class="badge b-green" style="font-size:10px; padding:1px 7px;">DEMO</span></button>
+      <button class="app-nav-btn" id="anav-charts" onclick="showAppView('charts')"><span>Live Charts</span><span class="badge b-blue" style="font-size:10px; padding:1px 7px;">1m–30m</span></button>
+      <button class="app-nav-btn" id="anav-chain" onclick="showAppView('chain')"><span>Option Chain OI</span></button>
+      <button class="app-nav-btn" id="anav-account" onclick="showAppView('account')"><span>My Plan &amp; Key</span></button>
+
+      <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:7px;">
+        <button class="btn btn-sm btn-primary" onclick="backToWebsite()">&larr; Back to Website</button>
+        <button class="btn btn-sm" onclick="downloadAndroidApk()">Download Android APK</button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="app-top">
+        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+          <span class="badge b-green"><span class="pulse"></span> INTERACTIVE DRY DEMO</span>
+          <span class="badge b-blue" id="topUserBadge">Guest Preview</span>
+          <span class="badge b-amber" id="topPlanBadge">STARTER</span>
+          <span class="badge b-amber" id="topExecModeBadge">1-CLICK APPROVAL</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" onclick="openSignalDemoModal()">Preview 1-Click Signal</button>
+          <button class="btn btn-sm" onclick="backToWebsite()">&larr; Back to Website</button>
+        </div>
+      </header>
+
+      <div class="mob-app-bar">
+        <button class="btn btn-sm" onclick="showAppView('desk')">Desk</button>
+        <button class="btn btn-sm" onclick="showAppView('charts')">Charts</button>
+        <button class="btn btn-sm" onclick="showAppView('chain')">Option Chain</button>
+        <button class="btn btn-sm" onclick="showAppView('account')">My Plan</button>
+        <button class="btn btn-sm" onclick="backToWebsite()">&larr; Website</button>
+      </div>
+
+      <div class="app-content">
+        <!-- VIEW: COMMAND DESK (CONSISTENT, REALISTIC DRY DEMO) -->
+        <div class="app-view active" id="aview-desk">
+          <div class="kpi-row">
+            <div class="kpi"><div class="kpi-l">Active Plan</div><div class="kpi-v" id="kpiPlanVal">Starter</div><div style="font-size:11px; color:var(--muted);" id="kpiPlanSub">Paper Mode</div></div>
+            <div class="kpi"><div class="kpi-l">Market Session</div><div class="kpi-v" style="color:var(--green);">NSE ACTIVE</div><div style="font-size:11px; color:var(--muted);" id="demoClockSub">IST Market Preview</div></div>
+            <div class="kpi"><div class="kpi-l">Astra Co-Pilot</div><div class="kpi-v num" style="color:var(--green);">92 / 100</div><div style="font-size:11px; color:var(--muted);">ELITE • Anti-Revenge ON</div></div>
+            <div class="kpi"><div class="kpi-l">India VIX</div><div class="kpi-v num">14.72 <span style="font-size:12px; color:var(--green);">(-1.14%)</span></div><div style="font-size:11px; color:var(--muted);">Regime: NORMAL</div></div>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <div><b>Watchlist (Click any symbol to open its 1m–30m Chart)</b><div style="font-size:12px; color:var(--muted);">Consistent NSE benchmark snapshot — download Android APK for live broker feeds</div></div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="badge b-blue num" id="radarSyncLbl">Synced</span>
+                <button class="btn btn-sm btn-primary" onclick="refreshDemoTicks()">Refresh Snapshot</button>
+              </div>
+            </div>
+            <div id="wlChipsBox" style="display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px;"></div>
+            <div id="radarListBox" class="grid-2"></div>
+          </div>
+        </div>
+
+        <!-- VIEW: INTERACTIVE MULTI-TIMEFRAME CHARTS (1m, 2m, 3m, 5m, 15m, 30m) -->
+        <div class="app-view" id="aview-charts">
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <div>
+                <b id="appChartTitle" style="font-size:16px;">NIFTY — 5m Interactive Candlestick Chart</b>
+                <div style="font-size:12px; color:var(--muted);" id="appChartSub">Supertrend • EMA 9/21 • Intraday VWAP • S/R Zones • Volume • RSI(14)</div>
+              </div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;" id="chartTfBtnRow">
+                <button class="btn btn-sm" data-tf="1m" onclick="setAppChartTf('1m')">1m</button>
+                <button class="btn btn-sm" data-tf="2m" onclick="setAppChartTf('2m')">2m</button>
+                <button class="btn btn-sm" data-tf="3m" onclick="setAppChartTf('3m')">3m</button>
+                <button class="btn btn-sm btn-primary" data-tf="5m" onclick="setAppChartTf('5m')">5m</button>
+                <button class="btn btn-sm" data-tf="15m" onclick="setAppChartTf('15m')">15m</button>
+                <button class="btn btn-sm" data-tf="30m" onclick="setAppChartTf('30m')">30m</button>
+              </div>
+            </div>
+
+            <div id="chartSymChipRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+            <div class="ohlc-bar num" id="chartOhlcBar"></div>
+            <canvas id="appMainChart" style="width:100%; height:390px; display:block; background:#050912; border-radius:12px; border:1px solid var(--border);"></canvas>
+
+            <div class="kpi-row" style="margin-top:14px; margin-bottom:0;" id="chartStatsRow"></div>
+          </div>
+        </div>
+
+        <!-- VIEW: OPTION CHAIN OI -->
+        <div class="app-view" id="aview-chain">
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <div><b id="ocTitle">NSE v3 Option Chain OI Mirror — NIFTY</b><div style="font-size:12px; color:var(--muted);">Call Resistance vs Put Support OI Bars, Max Pain &amp; PCR</div></div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;" id="ocSymBtns"></div>
+            </div>
+            <div class="kpi-row" id="ocMetaRow" style="margin-bottom:14px;"></div>
+            <div id="appOcBox"></div>
+          </div>
+        </div>
+
+        <!-- VIEW: MY PLAN & LICENSE ACTIVATION -->
+        <div class="app-view" id="aview-account">
+          <div class="grid-2">
+            <div class="panel">
+              <h3 style="margin-bottom:8px;">My Account &amp; Lifetime Plan</h3>
+              <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Activate your email-bound license key here or directly inside the Native Android APK.</p>
+              <div id="acctSummaryBox" style="font-size:13px; color:var(--text-2); margin-bottom:14px; line-height:1.75;"></div>
+              <label>Lifetime License Key (ATRD-PRO-... or ATRD-ENT-...)</label>
+              <input id="licInput" placeholder="Paste your lifetime key here..." />
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-success" onclick="activateWebLicense()">Activate Key</button>
+                <button class="btn btn-primary" onclick="openPurchase('PRO')">Buy Pro Trader</button>
+                <button class="btn" onclick="openPurchase('ENTERPRISE')">Buy Enterprise Desk</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h3 style="margin-bottom:8px;">Ready for Live Trading?</h3>
+              <p style="font-size:13px; color:var(--text-2); line-height:1.65; margin-bottom:14px;">
+                This website desk is an interactive dry-demo preview. For live NSE feeds, live NSE v3 Option Chain, and broker execution, install the <b>Native Android APK (v12.5)</b> and activate your same lifetime key inside the app.
+              </p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="downloadAndroidApk()">Download Android APK (v12.5)</button>
+                <button class="btn btn-danger" onclick="zeroTraceWipeWeb()">Clear Browser Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIMPLE AUTH MODAL (STAYS ON WEBSITE AFTER SIGN IN!) -->
+<div class="modal-bg" id="authModal" onclick="if(event.target===this) closeAuth()">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 id="authTitle">Create Your Account</h2>
+      <button class="btn btn-sm" onclick="closeAuth()">&times;</button>
+    </div>
+    <div class="tab-row">
+      <button class="tab-btn active" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      <button class="tab-btn" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+    </div>
+    <form onsubmit="submitAuth(event)">
+      <div id="authNameWrap">
+        <label>Your Name</label>
+        <input id="authName" placeholder="e.g. Your Full Name" />
+      </div>
+      <label>Email Address</label>
+      <input id="authEmail" type="email" required placeholder="you@example.com" />
+      <label>Password (Min 8 characters)</label>
+      <input id="authPass" type="password" required minlength="8" placeholder="Enter a strong password" />
+      <div id="authLicWrap">
+        <label>License Key (Optional — leave blank for Free Starter)</label>
+        <input id="authLic" placeholder="ATRD-PRO-... or ATRD-ENT-..." />
+      </div>
+      <label id="authAgreeWrap" style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; color:var(--text-2); font-size:11.5px; margin:6px 0 12px; line-height:1.45;">
+        <input id="authAgreeChk" type="checkbox" required style="width:auto; margin:3px 0 0 0; flex-shrink:0;" />
+        <span>I accept the <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color:var(--accent); text-decoration:underline;">Terms &amp; Conditions</a>, <a href="javascript:void(0)" onclick="openLegalModal('privacy')" style="color:var(--accent); text-decoration:underline;">Privacy Policy</a> &amp; <a href="javascript:void(0)" onclick="openLegalModal('refund')" style="color:var(--accent); text-decoration:underline;">Refund Policy</a>, and understand the owner/app is <b>NOT responsible for trading losses or hacked accounts</b> if I share API keys or credentials.</span>
+      </label>
+      <button class="btn btn-primary" type="submit" style="width:100%; margin-top:4px;" id="authSubmitBtn">Create Account</button>
+    </form>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-bg" id="purchaseModal" onclick="if(event.target===this) closePurchase()">
+  <div class="modal-box" style="border-color:var(--accent);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 id="purTitle">Unlock Pro Trader</h2>
+      <button class="btn btn-sm" onclick="closePurchase()">&times;</button>
+    </div>
+    <p style="font-size:13px; color:var(--text-2); margin-bottom:14px;" id="purDesc"></p>
+    <div class="panel" style="background:#060b17; margin-bottom:14px; padding:14px;">
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;" id="purBillingHead">SECURE RAZORPAY CHECKOUT (UPI / CARDS)</div>
+      <label>Account Email (Your license key will be bound to this email)</label>
+      <input id="purEmail" type="email" placeholder="you@example.com" />
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:800; padding-top:6px; border-top:1px solid var(--border);">
+        <span id="purAmtLbl">Plan Amount</span>
+        <span style="color:var(--green);" id="purPrice">₹1,499</span>
+      </div>
+    </div>
+    <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; color:var(--text-2); font-size:11.5px; margin-bottom:12px; line-height:1.45;">
+      <input id="purAgreeChk" type="checkbox" style="width:auto; margin:3px 0 0 0; flex-shrink:0;" />
+      <span>I accept the <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color:var(--accent); text-decoration:underline;">Terms &amp; Conditions</a> &amp; <a href="javascript:void(0)" onclick="openLegalModal('refund')" style="color:var(--accent); text-decoration:underline;">No-Refund Policy</a> for activated digital license keys, and take 100% responsibility for my trading risk and API key security.</span>
+    </label>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-primary" onclick="completePurchase()">Proceed to Payment</button>
+      <button class="btn btn-sm" onclick="closePurchase()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- 1-CLICK SIGNAL PREVIEW MODAL -->
+<div class="modal-bg" id="sigModal" onclick="if(event.target===this) document.getElementById('sigModal').classList.remove('show')">
+  <div class="modal-box" style="border-color:var(--green);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2>Signal [DRY DEMO] — NIFTY26D1525900CE</h2>
+      <button class="btn btn-sm" onclick="document.getElementById('sigModal').classList.remove('show')">&times;</button>
+    </div>
+    <div class="meta-2" style="margin-bottom:12px;">
+      <div class="meta-tile"><div class="meta-k">Locked Entry</div><div class="meta-v num" style="color:var(--accent);">₹165.70</div></div>
+      <div class="meta-tile"><div class="meta-k">Stop-Loss (Auto)</div><div class="meta-v num" style="color:var(--red);">₹132.55</div></div>
+      <div class="meta-tile"><div class="meta-k">Target 2 / GTT</div><div class="meta-v num" style="color:var(--green);">₹235.30</div></div>
+      <div class="meta-tile"><div class="meta-k">Reward : Risk</div><div class="meta-v num" style="color:var(--green);">1 : 2.10</div></div>
+    </div>
+    <div style="padding:10px 12px; border-radius:10px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.45); font-size:12px; color:#a7f3d0; margin-bottom:12px;">
+      <b>Clean setup on NIFTY26D1525900CE — zero rules broken.</b><br/>
+      ✓ Entry, Stop-Loss &amp; Target clearly defined<br/>
+      ✓ Healthy R:R 1:2.10 (meets 1:1.5 minimum)<br/>
+      ✓ Trade risk (₹2,155) within ₹2,500 cap
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-warn" onclick="document.getElementById('sigModal').classList.remove('show'); showToast('Demo Declined — 10m cooldown applied.')">Decline</button>
+      <button class="btn btn-success" onclick="document.getElementById('sigModal').classList.remove('show'); showToast('Demo Order Preview Approved! Live orders execute inside the Android APK.')">Approve Preview</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEGAL MODAL -->
+<div class="modal-bg" id="legalModal" onclick="if(event.target===this) closeLegalModal()">
+  <div class="modal-box" style="max-width:640px; border-color:var(--amber);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h2 id="legalTitle" style="color:var(--amber); font-size:18px;">Terms &amp; Conditions</h2>
+      <button class="btn btn-sm" onclick="closeLegalModal()">&times;</button>
+    </div>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
+      <button class="btn btn-sm" id="lt-terms" onclick="openLegalModal('terms')">Terms &amp; Liability</button>
+      <button class="btn btn-sm" id="lt-privacy" onclick="openLegalModal('privacy')">Privacy Policy</button>
+      <button class="btn btn-sm" id="lt-refund" onclick="openLegalModal('refund')">Refund Policy</button>
+      <button class="btn btn-sm" id="lt-sebi" onclick="openLegalModal('sebi')">SEBI &amp; Risk</button>
+    </div>
+    <div id="legalBody" style="font-size:12.5px; color:var(--text-2); line-height:1.62; max-height:58vh; overflow-y:auto; padding-right:6px;"></div>
+    <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+      <button class="btn btn-primary" onclick="closeLegalModal()">I Understand &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+// ===== LIVE STOREFRONT CONFIG (ZERO SECRETS IN BROWSER!) =====
+const LAUNCH_CONFIG = {
+  apkDownloadUrl: "https://github.com/aman15692/astratradepro-releases/releases/latest/download/AstraTrade-Pro.apk",
+  latestVersion: "v12.6",
+  razorpayProUrl: "https://rzp.io/rzp/abXcK9LI",
+  razorpayEnterpriseUrl: "https://rzp.io/rzp/8pf2igJb",
+  supportEmail: "support@astratradepro.in",
+  activationEmail: "activation@astratradepro.in",
+  billingEmail: "billing@astratradepro.in",
+  contactEmail: "contact@astratradepro.in",
+  adminEmail: "admin@astratradepro.in",
+  apiBase: "/api"
+};
+
+// Local-only PBKDF2-SHA256 password hashing (NO license secrets & NO owner keys in client JS!)
+const LocalAuthCrypto = (() => {
+  const K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  const enc = new TextEncoder();
+  function sha256(bytes) {
+    const l = bytes.length, bitLen = l * 8;
+    const padLen = ((l + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(padLen);
+    buf.set(bytes); buf[l] = 0x80;
+    const dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    const w = new Uint32Array(64);
+    for (let i = 0; i < padLen; i += 64) {
+      for (let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
+      for (let j = 16; j < 64; j++) {
+        const s0 = ((w[j-15]>>>7)|(w[j-15]<<25)) ^ ((w[j-15]>>>18)|(w[j-15]<<14)) ^ (w[j-15]>>>3);
+        const s1 = ((w[j-2]>>>17)|(w[j-2]<<15)) ^ ((w[j-2]>>>19)|(w[j-2]<<13)) ^ (w[j-2]>>>10);
+        w[j] = (w[j-16] + s0 + w[j-7] + s1) >>> 0;
+      }
+      let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+      for (let j = 0; j < 64; j++) {
+        const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+        const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+      }
+      h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+      h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+    }
+    const out = new Uint8Array(32), odv = new DataView(out.buffer);
+    [h0,h1,h2,h3,h4,h5,h6,h7].forEach((v, idx) => odv.setUint32(idx * 4, v, false));
+    return out;
+  }
+  function concat(...arrs) {
+    let total = 0; for (const a of arrs) total += a.length;
+    const out = new Uint8Array(total); let off = 0;
+    for (const a of arrs) { out.set(a, off); off += a.length; }
+    return out;
+  }
+  function hmacSha256(keyBytes, msgBytes) {
+    let k = keyBytes.length > 64 ? sha256(keyBytes) : keyBytes;
+    const kp = new Uint8Array(64); kp.set(k);
+    const op = new Uint8Array(64), ip = new Uint8Array(64);
+    for (let i = 0; i < 64; i++) { op[i] = kp[i] ^ 0x5c; ip[i] = kp[i] ^ 0x36; }
+    return sha256(concat(op, sha256(concat(ip, msgBytes))));
+  }
+  function pbkdf2Sha256(passwordBytes, saltBytes, iterations, dkLen) {
+    const blocks = Math.ceil(dkLen / 32), out = new Uint8Array(blocks * 32);
+    for (let b = 1; b <= blocks; b++) {
+      const idx = new Uint8Array([b>>>24, (b>>>16)&255, (b>>>8)&255, b&255]);
+      let u = hmacSha256(passwordBytes, concat(saltBytes, idx));
+      const t = new Uint8Array(u);
+      for (let i = 1; i < iterations; i++) {
+        u = hmacSha256(passwordBytes, u);
+        for (let j = 0; j < 32; j++) t[j] ^= u[j];
+      }
+      out.set(t, (b - 1) * 32);
+    }
+    return out.slice(0, dkLen);
+  }
+  function toHex(u8) { return Array.from(u8, b => b.toString(16).padStart(2, "0")).join(""); }
+  function fromHex(h) { const a = new Uint8Array(h.length / 2); for (let i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i*2, 2), 16); return a; }
+  function randBytes(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  function hashPassword(password, saltHex) {
+    const s = saltHex || toHex(randBytes(16));
+    const dk = pbkdf2Sha256(enc.encode(password), fromHex(s), 15000, 32);
+    return { saltHex: s, hashHex: toHex(dk) };
+  }
+  return { hashPassword };
+})();
+
+const PLANS = {
+  STARTER:    { tier: "STARTER",    name: "Starter",         price: 0,    cycle: "free",     billingLabel: "Free Forever",      desc: "Paper Mode only — test charts & 4 core indices risk-free" },
+  PRO:        { tier: "PRO",        name: "Pro Trader",      price: 1499, cycle: "lifetime", billingLabel: "One-Time Lifetime", desc: "Essential Live Tier — 1 broker + Core Index F&O single-leg + Auto Broker SL" },
+  ENTERPRISE: { tier: "ENTERPRISE", name: "Enterprise Desk", price: 3999, cycle: "lifetime", billingLabel: "One-Time Lifetime", desc: "All Institutional Features — All Indian Markets, 5 Brokers, Screener, Time Machine, Strategy Lab, Hedged Spreads, GTT OCO & Journal" }
+};
+
+const DEMO_SYMBOLS = {
+  NIFTY:      { base: 25936.25, chg: +0.84, score: 86, status: "APPROVED", tfs: ["BULL","BULL","BULL","BULL","BULL","BULL"], sniper: "Micro BOS Breakout", vwap: 25792.40, pcr: 1.14, maxPain: 25900, spread: 0.16, coi: "PUT_WRITING_BULL", rsi: 64.8, adx: 38.4, form: "Ascending Triangle", step: 50 },
+  BANKNIFTY:  { base: 64472.45, chg: +0.66, score: 82, status: "APPROVED", tfs: ["BULL","BULL","BULL","BULL","BULL","FLAT"], sniper: "Bullish Engulfing",  vwap: 64180.10, pcr: 1.08, maxPain: 64400, spread: 0.21, coi: "SHORT_COVERING_BULL", rsi: 61.5, adx: 34.1, form: "Bull Flag", step: 100 },
+  FINNIFTY:   { base: 27410.80, chg: +0.52, score: 74, status: "APPROVED", tfs: ["BULL","BULL","FLAT","BULL","BULL","BULL"], sniper: "Demand Pinbar",      vwap: 27305.50, pcr: 1.05, maxPain: 27400, spread: 0.24, coi: "PUT_WRITING_BULL", rsi: 58.9, adx: 27.6, form: "HH / HL Uptrend", step: 50 },
+  MIDCPNIFTY: { base: 13120.50, chg: +0.41, score: 68, status: "WATCHING", tfs: ["FLAT","BULL","FLAT","BULL","FLAT","BULL"], sniper: "Consolidating",      vwap: 13095.20, pcr: 0.96, maxPain: 13100, spread: 0.29, coi: "NEUTRAL", rsi: 54.2, adx: 19.4, form: "Range Compression", step: 25 },
+  RELIANCE:   { base: 1308.10,  chg: -0.42, score: 63, status: "WATCHING", tfs: ["BEAR","BEAR","FLAT","BEAR","FLAT","BULL"], sniper: "Supply Rejection",   vwap: 1314.80,  pcr: 0.88, maxPain: 1310,  spread: 0.12, coi: "CALL_WRITING_BEAR", rsi: 44.6, adx: 22.8, form: "Descending Channel", step: 20 },
+  HAL:        { base: 4412.00,  chg: +2.15, score: 88, status: "APPROVED", tfs: ["BULL","BULL","BULL","BULL","BULL","BULL"], sniper: "Micro BOS Breakout", vwap: 4348.60,  pcr: 1.26, maxPain: 4400,  spread: 0.18, coi: "SHORT_COVERING_BULL", rsi: 69.2, adx: 42.5, form: "Breakout Flag", step: 50 },
+  HDFCBANK:   { base: 1842.50,  chg: +1.12, score: 80, status: "APPROVED", tfs: ["BULL","BULL","BULL","BULL","BULL","FLAT"], sniper: "Momentum Bull",      vwap: 1829.30,  pcr: 1.15, maxPain: 1840,  spread: 0.10, coi: "PUT_WRITING_BULL", rsi: 62.1, adx: 31.8, form: "Double Bottom (W)", step: 20 },
+  TCS:        { base: 4125.00,  chg: +0.64, score: 72, status: "APPROVED", tfs: ["FLAT","BULL","BULL","BULL","BULL","FLAT"], sniper: "Pullback Reclaim",   vwap: 4108.40,  pcr: 1.04, maxPain: 4120,  spread: 0.11, coi: "NEUTRAL", rsi: 57.8, adx: 24.5, form: "Ascending Triangle", step: 50 }
+};
+
+const STORE_KEY = "astratrade_pro_account_store_v3";
+let st = loadLocalState();
+let authMode = "signup", selectedPurchaseTier = "PRO", activeSlide = 0, autoSlideOn = true;
+let activeChartSym = "NIFTY", activeChartTf = "5m", activeOcSym = "NIFTY", tickOffsetSeed = 0;
+
+function loadLocalState() {
+  try { const r = localStorage.getItem(STORE_KEY); if (r) return JSON.parse(r); } catch (e) {}
+  return { user: null, loggedIn: false, tier: "STARTER", licenseKey: "", expires: "", failedAttempts: 0, lockoutUntil: 0 };
+}
+function persistState() { localStorage.setItem(STORE_KEY, JSON.stringify(st)); }
+function curPolicy() { return PLANS[st.tier] || PLANS.STARTER; }
+
+function showToast(msg) {
+  const b = document.getElementById("toastBox");
+  b.textContent = msg; b.classList.add("show");
+  clearTimeout(window._tt); window._tt = setTimeout(() => b.classList.remove("show"), 4200);
+}
+
+// ===== OPTIONAL SERVERLESS API HELPERS (Graceful Fallback When Static-Only) =====
+async function apiPostSafe(path, body) {
+  try {
+    const res = await fetch(LAUNCH_CONFIG.apiBase + path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const ct = res.headers.get("content-type") || "";
+    if (!ct.includes("application/json")) return { offline: true };
+    const data = await res.json();
+    return { offline: false, status: res.status, ...data };
+  } catch (e) {
+    return { offline: true };
+  }
+}
+
+// ===== MARQUEE & SCROLL ANIMATIONS =====
+(function initSite() {
+  const ce = document.getElementById("contactEmailTxt");
+  if (ce) ce.textContent = LAUNCH_CONFIG.supportEmail;
+  const ticks = Object.entries(DEMO_SYMBOLS).map(([s, d]) => [s, d.base.toLocaleString("en-IN"), (d.chg >= 0 ? "+" : "") + d.chg.toFixed(2) + "%", d.chg >= 0]);
+  document.getElementById("marqueeTrack").innerHTML = [...ticks, ...ticks].map(([s,p,c,u]) =>
+    `<span class="tk-item"><span>${s}</span><span>₹${p}</span><span style="color:${u?'var(--green)':'var(--red)'};">${c}</span></span>`
+  ).join("");
+  document.documentElement.classList.add('js-ready');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add("in"); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+})();
+
+// ===== HERO SLIDER =====
+const SLIDE_COUNT = 5;
+function initSliderDots() {
+  document.getElementById("heroSlDots").innerHTML = Array.from({length: SLIDE_COUNT}, (_, i) =>
+    `<span class="sl-dot ${i===activeSlide?'active':''}" onclick="goSlide(${i})"></span>`
+  ).join("");
+}
+function goSlide(idx) {
+  activeSlide = (idx + SLIDE_COUNT) % SLIDE_COUNT;
+  document.getElementById("heroSlTrack").style.transform = `translateX(-${activeSlide * 100}%)`;
+  document.querySelectorAll("#heroSlTabs .sl-tab").forEach((b, i) => b.classList.toggle("active", i === activeSlide));
+  initSliderDots();
+  if (activeSlide === 1) drawRealisticCandles("heroMiniChart", "NIFTY", "5m", true);
+}
+function stepSlide(d) { goSlide(activeSlide + d); }
+function toggleAutoSlide() {
+  autoSlideOn = !autoSlideOn;
+  document.getElementById("autoSlideBtn").textContent = autoSlideOn ? "Pause" : "Play";
+}
+setInterval(() => {
+  const hc = document.getElementById("heroClock");
+  if (hc) hc.textContent = "IST " + new Date().toLocaleTimeString();
+  const dc = document.getElementById("demoClockSub");
+  if (dc) dc.textContent = "IST " + new Date().toLocaleTimeString();
+}, 1000);
+setInterval(() => { if (autoSlideOn && document.getElementById("publicSite").style.display !== "none") stepSlide(1); }, 6000);
+
+// ===== AUTH (SERVER-ASSISTED, ZERO SECRETS IN BROWSER) =====
+function openAuth(mode) {
+  switchAuthTab(mode);
+  document.getElementById("authModal").classList.add("show");
+}
+function closeAuth() { document.getElementById("authModal").classList.remove("show"); }
+function switchAuthTab(m) {
+  authMode = m;
+  document.getElementById("tabSignup").classList.toggle("active", m === "signup");
+  document.getElementById("tabLogin").classList.toggle("active", m === "login");
+  document.getElementById("authNameWrap").style.display = m === "signup" ? "block" : "none";
+  document.getElementById("authLicWrap").style.display = m === "signup" ? "block" : "none";
+  document.getElementById("authAgreeWrap").style.display = m === "signup" ? "flex" : "none";
+  document.getElementById("authAgreeChk").required = (m === "signup");
+  document.getElementById("authTitle").textContent = m === "signup" ? "Create Your Account" : "Sign In to Your Account";
+  document.getElementById("authSubmitBtn").textContent = m === "signup" ? "Create Account" : "Sign In";
+}
+
+async function submitAuth(e) {
+  e.preventDefault();
+  const now = Date.now();
+  if (now < (st.lockoutUntil || 0)) {
+    const mins = Math.ceil((st.lockoutUntil - now) / 60000);
+    return showToast(`Account locked after 5 failed attempts. Try again in ${mins} min.`);
+  }
+  const email = document.getElementById("authEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("authPass").value;
+
+  if (authMode === "signup") {
+    const name = document.getElementById("authName").value.trim() || email.split("@")[0];
+    const lk = document.getElementById("authLic").value.trim().toUpperCase();
+    let tier = "STARTER", expires = "", savedKey = "";
+
+    if (lk) {
+      const ver = await apiPostSafe("/verify-license", { email, license_key: lk });
+      if (ver.offline) {
+        return showToast("Account verification requires the Android APK or live API. Leave License Key blank for Free Starter, and activate your key inside the Android APK!");
+      }
+      if (!ver.valid) return showToast(ver.error || "Invalid or expired license key for this email.");
+      tier = ver.tier || "STARTER";
+      expires = ver.expires || "";
+      savedKey = tier !== "STARTER" ? lk : "";
+    }
+
+    const hp = LocalAuthCrypto.hashPassword(pass);
+    st.user = { name, email, saltHex: hp.saltHex, hashHex: hp.hashHex };
+    st.loggedIn = true;
+    st.tier = tier;
+    st.licenseKey = savedKey;
+    st.expires = expires;
+    st.failedAttempts = 0; st.lockoutUntil = 0;
+    persistState();
+
+    // Sync registration to central Supabase registry (non-blocking)
+    apiPostSafe("/register-user", { name, email, tier, source: "WEBSITE" });
+
+    closeAuth();
+    syncWebsiteAuthUi();
+    scrollToMemberHub();
+    showToast(`Signed up as ${name} (${PLANS[st.tier].name}). Download the Android APK or open the Dry Demo below.`);
+  } else {
+    if (!st.user) return showToast("No account found on this browser yet. Please Sign Up first.");
+    const hp = LocalAuthCrypto.hashPassword(pass, st.user.saltHex);
+    if (email !== st.user.email || hp.hashHex !== st.user.hashHex) {
+      st.failedAttempts = (st.failedAttempts || 0) + 1;
+      if (st.failedAttempts >= 5) { st.lockoutUntil = now + 900000; st.failedAttempts = 0; persistState(); return showToast("5 failed attempts — locked for 15 minutes."); }
+      persistState();
+      return showToast(`Invalid email or password (${5 - st.failedAttempts} attempts left).`);
+    }
+    st.loggedIn = true;
+    st.failedAttempts = 0; st.lockoutUntil = 0;
+    persistState();
+    closeAuth();
+    syncWebsiteAuthUi();
+    scrollToMemberHub();
+    showToast(`Welcome back, ${st.user.name}!`);
+  }
+}
+
+function signOutUser() {
+  st.loggedIn = false;
+  persistState();
+  backToWebsite();
+  syncWebsiteAuthUi();
+  showToast("Signed out cleanly.");
+}
+
+function scrollToMemberHub() {
+  const el = document.getElementById("memberHubSection");
+  if (el && el.style.display !== "none") el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function syncWebsiteAuthUi() {
+  const logged = !!(st.loggedIn && st.user);
+  const pol = curPolicy();
+  const badgeCls = pol.tier === "ENTERPRISE" ? "b-purple" : (pol.tier === "PRO" ? "b-green" : "b-amber");
+
+  document.getElementById("navGuestActions").style.display = logged ? "none" : "flex";
+  document.getElementById("navMemberActions").style.display = logged ? "flex" : "none";
+  document.getElementById("memberHubSection").style.display = logged ? "block" : "none";
+
+  if (logged) {
+    const nm = st.user.name || "Trader";
+    document.getElementById("navUserAv").textContent = nm.charAt(0).toUpperCase();
+    document.getElementById("navUserName").textContent = nm;
+    document.getElementById("navPlanBadge").textContent = pol.name.toUpperCase();
+    document.getElementById("navPlanBadge").className = "badge " + badgeCls;
+
+    document.getElementById("hubUserName").textContent = nm;
+    document.getElementById("hubUserEmail").textContent = st.user.email;
+    document.getElementById("hubPlanBadge").textContent = pol.name.toUpperCase();
+    document.getElementById("hubPlanBadge").className = "badge " + badgeCls;
+    document.getElementById("hubPlanName").textContent = pol.name + (st.expires ? ` (Test until ${st.expires})` : "");
+    document.getElementById("hubPlanDesc").textContent = pol.desc;
+    document.getElementById("hubKeyVal").textContent = st.licenseKey || "FREE STARTER";
+  }
+}
+
+function activateHubLicense() {
+  const lk = (document.getElementById("hubLicInput")?.value || "").trim().toUpperCase();
+  applyLicenseKey(lk);
+  document.getElementById("hubLicInput").value = "";
+}
+function activateWebLicense() {
+  const lk = (document.getElementById("licInput")?.value || "").trim().toUpperCase();
+  applyLicenseKey(lk);
+  document.getElementById("licInput").value = "";
+}
+async function applyLicenseKey(lk) {
+  if (!st.loggedIn || !st.user) return openAuth("signup");
+  if (!lk) return showToast("Paste your license key first.");
+  const ver = await apiPostSafe("/verify-license", { email: st.user.email, license_key: lk });
+  if (ver.offline) {
+    return showToast("Enter your license key directly inside the AstraTrade Pro Android APK to unlock your live plan immediately.");
+  }
+  if (!ver.valid) return showToast(ver.error || "Invalid, expired, or revoked license key for this email.");
+  st.tier = ver.tier || "STARTER";
+  st.licenseKey = st.tier !== "STARTER" ? lk : "";
+  st.expires = ver.expires || "";
+  persistState();
+  syncWebsiteAuthUi();
+  renderDryDemoUi();
+  showToast(`Activated ${PLANS[st.tier].name}${st.expires ? " (Test until " + st.expires + ")" : ""}!`);
+}
+
+// ===== PURCHASE / CHECKOUT =====
+function openPurchase(tier) {
+  selectedPurchaseTier = tier;
+  const p = PLANS[tier];
+  document.getElementById("purTitle").textContent = `Unlock ${p.name}`;
+  document.getElementById("purDesc").textContent = p.desc;
+  document.getElementById("purPrice").textContent = `₹${Number(p.price || 0).toLocaleString("en-IN")} (${p.billingLabel || "One-Time"})`;
+  if (st.user && st.user.email) document.getElementById("purEmail").value = st.user.email;
+  document.getElementById("purchaseModal").classList.add("show");
+}
+function closePurchase() { document.getElementById("purchaseModal").classList.remove("show"); }
+
+function completePurchase() {
+  if (!document.getElementById("purAgreeChk")?.checked) return showToast("Please tick the Terms & Refund Policy checkbox first.");
+  const livePayUrl = selectedPurchaseTier === "ENTERPRISE" ? LAUNCH_CONFIG.razorpayEnterpriseUrl : LAUNCH_CONFIG.razorpayProUrl;
+  if (livePayUrl) {
+    window.open(livePayUrl, "_blank");
+    showToast("Opening secure Razorpay checkout... Your email-bound key will arrive at your email after payment!");
+    return closePurchase();
+  }
+  showToast("Payment link unavailable. Contact " + LAUNCH_CONFIG.supportEmail);
+}
+
+// ===== DRY DEMO NAVIGATION & RENDERING =====
+function openDryDemo(viewName = "desk") {
+  document.getElementById("publicSite").style.display = "none";
+  document.getElementById("dryDemoApp").style.display = "block";
+  renderDryDemoUi();
+  showAppView(viewName);
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+function backToWebsite() {
+  document.getElementById("dryDemoApp").style.display = "none";
+  document.getElementById("publicSite").style.display = "block";
+  syncWebsiteAuthUi();
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+function showAppView(v) {
+  document.querySelectorAll(".app-view").forEach(e => e.classList.remove("active"));
+  document.querySelectorAll(".app-nav-btn").forEach(e => e.classList.remove("active"));
+  document.getElementById("aview-" + v)?.classList.add("active");
+  document.getElementById("anav-" + v)?.classList.add("active");
+  if (v === "charts") setTimeout(() => renderDemoChartSection(), 40);
+  if (v === "chain") renderDemoOcSection();
+}
+
+function renderDryDemoUi() {
+  const pol = curPolicy();
+  const badgeCls = pol.tier === "ENTERPRISE" ? "b-purple" : (pol.tier === "PRO" ? "b-green" : "b-amber");
+  const uName = (st.loggedIn && st.user) ? st.user.name : "Guest Preview";
+  const uEmail = (st.loggedIn && st.user) ? st.user.email : "Not signed in";
+
+  document.getElementById("sidePlanLbl").textContent = pol.name.toUpperCase();
+  document.getElementById("topUserBadge").textContent = uName;
+  document.getElementById("topPlanBadge").textContent = pol.name.toUpperCase();
+  document.getElementById("topPlanBadge").className = "badge " + badgeCls;
+  document.getElementById("kpiPlanVal").textContent = pol.name;
+  document.getElementById("kpiPlanSub").textContent = pol.tier === "ENTERPRISE" ? "All Features Unlocked" : (pol.tier === "PRO" ? "Core Live Index F&O" : "Paper Mode");
+
+  document.getElementById("acctSummaryBox").innerHTML = `
+    <div><b>Name:</b> ${uName}</div>
+    <div><b>Email:</b> ${uEmail}</div>
+    <div><b>Active Plan:</b> <span class="badge ${badgeCls}">${pol.name.toUpperCase()}</span>${st.expires ? ` <span style="color:var(--amber);">(Test until ${st.expires})</span>` : ""}</div>
+    <div><b>License Key:</b> <code>${st.licenseKey || "FREE STARTER"}</code></div>`;
+
+  renderDemoRadar();
+}
+
+function refreshDemoTicks() {
+  tickOffsetSeed = (tickOffsetSeed + 1) % 7;
+  renderDemoRadar();
+  if (document.getElementById("aview-charts").classList.contains("active")) renderDemoChartSection();
+  showToast("Snapshot refreshed with consistent 6-TF telemetry.");
+}
+
+function renderDemoRadar() {
+  document.getElementById("radarSyncLbl").textContent = "Synced " + new Date().toLocaleTimeString();
+  const syms = Object.keys(DEMO_SYMBOLS);
+  document.getElementById("wlChipsBox").innerHTML = syms.map(s =>
+    `<span class="chip ${s === activeChartSym ? 'on' : ''}" onclick="openDemoSymbolChart('${s}')">${s}</span>`
+  ).join("");
+
+  const driftFactor = [0, 0.0004, -0.0002, 0.0006, 0.0002, -0.0003, 0.0005][tickOffsetSeed];
+  document.getElementById("radarListBox").innerHTML = syms.map(sym => {
+    const d = DEMO_SYMBOLS[sym];
+    const px = Number((d.base * (1 + driftFactor)).toFixed(2));
+    const chg = Number((d.chg + driftFactor * 100).toFixed(2));
+    const ok = d.status === "APPROVED";
+    const tfs = ["1m","2m","3m","5m","15m","30m"].map((tf, idx) => {
+      const b = d.tfs[idx];
+      const cls = b === "BEAR" ? "bear" : (b === "FLAT" ? "flat" : "");
+      return `<div class="tf-b ${cls}">${tf}<br/>${b}</div>`;
+    }).join("");
+    return `<div class="app-mock-card" style="margin:0; border-color:${ok?'rgba(16,185,129,0.5)':'var(--border)'};">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <b style="font-size:15px;">${sym}</b>
+          <span class="badge ${ok?'b-green':'b-amber'}" style="font-size:10px;">${d.status} ${d.score}/100</span>
+          <button class="btn btn-sm" style="padding:2px 8px; font-size:10.5px;" onclick="openDemoSymbolChart('${sym}')">Chart</button>
+        </div>
+        <div class="num" style="font-weight:800;">₹${px.toLocaleString("en-IN")} <span style="color:${chg>=0?'var(--green)':'var(--red)'}; font-size:11.5px;">(${chg>=0?'+':''}${chg}%)</span></div>
+      </div>
+      <div class="tf-strip">${tfs}</div>
+      <div class="meta-2">
+        <div class="meta-tile"><div class="meta-k">3m Sniper</div><div class="meta-v">${d.sniper}</div></div>
+        <div class="meta-tile"><div class="meta-k">VWAP / PCR</div><div class="meta-v num">₹${d.vwap.toLocaleString("en-IN")} • ${d.pcr}</div></div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function openDemoSymbolChart(sym) { activeChartSym = sym; showAppView("charts"); }
+function setAppChartTf(tf) { activeChartTf = tf; renderDemoChartSection(); }
+
+function buildDeterministicBars(sym, tf) {
+  const info = DEMO_SYMBOLS[sym] || DEMO_SYMBOLS.NIFTY;
+  const driftFactor = [0, 0.0004, -0.0002, 0.0006, 0.0002, -0.0003, 0.0005][tickOffsetSeed] || 0;
+  const liveSpot = Number((info.base * (1 + driftFactor)).toFixed(2));
+  const tfMins = { "1m": 1, "2m": 2, "3m": 3, "5m": 5, "15m": 15, "30m": 30 }[tf] || 5;
+  const count = { "1m": 48, "2m": 44, "3m": 40, "5m": 38, "15m": 32, "30m": 26 }[tf] || 38;
+  const volScale = { "1m": 0.00055, "2m": 0.00075, "3m": 0.00095, "5m": 0.00125, "15m": 0.0021, "30m": 0.0030 }[tf] || 0.0012;
+  const symHash = sym.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+  const trendDir = info.chg >= 0 ? 1 : -1;
+  const rawChanges = [];
+  for (let i = 0; i < count; i++) {
+    const wave = Math.sin((i + symHash) * 0.48 + tfMins * 0.17) * 0.65 + Math.cos((i * 0.27) + symHash) * 0.35;
+    rawChanges.push((trendDir * 0.22 + wave * 0.78) * liveSpot * volScale);
+  }
+  const totalMove = rawChanges.reduce((a, b) => a + b, 0);
+  let px = liveSpot - totalMove;
+  const bars = [], endMinTotal = 15 * 60 + 25;
+  for (let i = 0; i < count; i++) {
+    const o = px, c = (i === count - 1) ? liveSpot : (o + rawChanges[i]);
+    const wick = liveSpot * volScale * (0.35 + ((i + symHash) % 4) * 0.14);
+    const h = Math.max(o, c) + wick, l = Math.min(o, c) - wick * 0.9;
+    const mTotal = Math.max(9 * 60 + 15, endMinTotal - (count - 1 - i) * tfMins);
+    const hh = String(Math.floor(mTotal / 60)).padStart(2, "0"), mm = String(mTotal % 60).padStart(2, "0");
+    const vol = Math.round(12000 * (tfMins / 5) * (0.7 + ((i * 7 + symHash) % 10) * 0.12));
+    bars.push({ time: `${hh}:${mm}`, o, h, l, c, vol });
+    px = c;
+  }
+  return bars;
+}
+
+function renderDemoChartSection() {
+  const info = DEMO_SYMBOLS[activeChartSym] || DEMO_SYMBOLS.NIFTY;
+  document.getElementById("appChartTitle").textContent = `${activeChartSym} — ${activeChartTf} Interactive Candlestick Chart`;
+  document.querySelectorAll("#chartTfBtnRow button").forEach(b => {
+    b.className = "btn btn-sm" + (b.getAttribute("data-tf") === activeChartTf ? " btn-primary" : "");
+  });
+  document.getElementById("chartSymChipRow").innerHTML = Object.keys(DEMO_SYMBOLS).map(s =>
+    `<span class="chip ${s === activeChartSym ? 'on' : ''}" onclick="openDemoSymbolChart('${s}')">${s}</span>`
+  ).join("");
+  const bars = buildDeterministicBars(activeChartSym, activeChartTf);
+  const last = bars[bars.length - 1], col = last.c >= last.o ? "var(--green)" : "var(--red)";
+  document.getElementById("chartOhlcBar").innerHTML = `
+    <span style="color:var(--muted);">${activeChartSym} • ${activeChartTf} • ${last.time} IST</span>
+    <span>O <b style="color:${col};">₹${last.o.toFixed(2)}</b></span>
+    <span>H <b style="color:var(--green);">₹${last.h.toFixed(2)}</b></span>
+    <span>L <b style="color:var(--red);">₹${last.l.toFixed(2)}</b></span>
+    <span>C <b style="color:${col};">₹${last.c.toFixed(2)}</b></span>
+    <span style="color:var(--accent);">Vol <b>${last.vol.toLocaleString("en-IN")}</b></span>`;
+  const hiMax = Math.max(...bars.map(b => b.h)).toFixed(2), loMin = Math.min(...bars.map(b => b.l)).toFixed(2);
+  document.getElementById("chartStatsRow").innerHTML = `
+    <div class="kpi"><div class="kpi-l">Formation</div><div class="kpi-v" style="font-size:15px;">${info.form}</div></div>
+    <div class="kpi"><div class="kpi-l">3m Sniper</div><div class="kpi-v" style="font-size:15px; color:var(--green);">${info.sniper}</div></div>
+    <div class="kpi"><div class="kpi-l">Swing Res / Sup</div><div class="kpi-v num" style="font-size:14px;"><span style="color:var(--red);">₹${hiMax}</span> / <span style="color:var(--green);">₹${loMin}</span></div></div>
+    <div class="kpi"><div class="kpi-l">RSI(14) / ADX</div><div class="kpi-v num" style="font-size:15px;">${info.rsi} / ${info.adx}</div></div>`;
+  drawRealisticCandles("appMainChart", activeChartSym, activeChartTf, false);
+}
+
+function drawRealisticCandles(canvasId, sym = "NIFTY", tf = "5m", compact = false) {
+  const cv = document.getElementById(canvasId); if (!cv) return;
+  const bars = buildDeterministicBars(sym, tf), info = DEMO_SYMBOLS[sym] || DEMO_SYMBOLS.NIFTY;
+  const dpr = window.devicePixelRatio || 1;
+  const W = Math.max(300, cv.clientWidth || 560), H = Math.max(175, cv.clientHeight || (compact ? 185 : 390));
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = "#050912"; ctx.fillRect(0, 0, W, H);
+  const n = bars.length, padL = 10, padR = 64, padT = 16, padB = 22, volH = compact ? 0 : 54;
+  const plotW = W - padL - padR, plotH = H - padT - padB - volH - (volH ? 10 : 0);
+  const minP = Math.min(...bars.map(b => b.l)), maxP = Math.max(...bars.map(b => b.h));
+  const padP = Math.max((maxP - minP) * 0.12, 1), lo = minP - padP, hi = maxP + padP;
+  const xAt = i => padL + ((i + 0.5) / n) * plotW, yAt = v => padT + ((hi - v) / (hi - lo)) * plotH;
+  ctx.strokeStyle = "rgba(30,45,74,0.55)"; ctx.lineWidth = 1; ctx.fillStyle = "#8296b8"; ctx.font = "10px monospace";
+  const gridSteps = compact ? 3 : 5;
+  for (let g = 0; g <= gridSteps; g++) {
+    const y = padT + (g / gridSteps) * plotH, v = hi - (g / gridSteps) * (hi - lo);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText(v.toFixed(1), W - padR + 5, y + 3);
+  }
+  const ema = (p) => { const k = 2 / (p + 1), out = [bars[0].c]; for (let i = 1; i < n; i++) out.push(bars[i].c * k + out[i - 1] * (1 - k)); return out; };
+  const bw = Math.max(3, (plotW / n) * 0.64);
+  bars.forEach((b, i) => {
+    const x = xAt(i), col = b.c >= b.o ? "#10b981" : "#f43f5e";
+    ctx.strokeStyle = col; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.moveTo(x, yAt(b.h)); ctx.lineTo(x, yAt(b.l)); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.fillRect(x - bw / 2, Math.min(yAt(b.o), yAt(b.c)), bw, Math.max(2, Math.abs(yAt(b.c) - yAt(b.o))));
+  });
+  const strokeLine = (arr, color, width, dash = []) => {
+    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.beginPath();
+    arr.forEach((v, i) => { const x = xAt(i), y = yAt(v); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+    ctx.stroke(); ctx.restore();
+  };
+  strokeLine(ema(9), "#38bdf8", 1.5); strokeLine(ema(21), "#f59e0b", 1.5);
+  const vwapArr = []; let cpv = 0, cvSum = 0;
+  bars.forEach(b => { cpv += ((b.h + b.l + b.c) / 3) * b.vol; cvSum += b.vol; vwapArr.push(cpv / cvSum); });
+  strokeLine(vwapArr, "#a78bfa", 1.6, [5, 4]);
+  const stBull = info.chg >= 0;
+  strokeLine(bars.map(b => stBull ? (b.l - (hi - lo) * 0.04) : (b.h + (hi - lo) * 0.04)), stBull ? "#10b981" : "#f43f5e", 2.0);
+  if (volH > 0) {
+    const vTop = padT + plotH + 10, maxV = Math.max(...bars.map(b => b.vol), 1);
+    ctx.strokeStyle = "rgba(45,66,102,0.7)"; ctx.beginPath(); ctx.moveTo(padL, vTop); ctx.lineTo(W - padR, vTop); ctx.stroke();
+    ctx.fillStyle = "#8296b8"; ctx.font = "9px sans-serif"; ctx.fillText("VOL", padL + 2, vTop + 10);
+    bars.forEach((b, i) => {
+      const vh = (b.vol / maxV) * (volH - 10);
+      ctx.fillStyle = b.c >= b.o ? "rgba(16,185,129,0.5)" : "rgba(244,63,94,0.5)";
+      ctx.fillRect(xAt(i) - bw / 2, vTop + volH - vh, bw, vh);
+    });
+  }
+  const lastB = bars[n - 1], yL = yAt(lastB.c);
+  ctx.fillStyle = lastB.c >= lastB.o ? "#059669" : "#be123c";
+  ctx.fillRect(W - padR + 2, yL - 8, padR - 4, 16);
+  ctx.fillStyle = "#fff"; ctx.font = "bold 10px monospace";
+  ctx.fillText(lastB.c.toFixed(1), W - padR + 5, yL + 3);
+  ctx.fillStyle = "#8296b8"; ctx.font = "9.5px monospace";
+  const step = Math.max(1, Math.floor(n / 6));
+  for (let i = 0; i < n; i += step) ctx.fillText(bars[i].time, Math.max(4, xAt(i) - 14), H - 5);
+}
+
+function renderDemoOcSection() {
+  const idxSyms = ["NIFTY", "BANKNIFTY", "FINNIFTY", "MIDCPNIFTY"];
+  document.getElementById("ocSymBtns").innerHTML = idxSyms.map(s =>
+    `<button class="btn btn-sm ${s === activeOcSym ? 'btn-primary' : ''}" onclick="activeOcSym='${s}'; renderDemoOcSection();">${s}</button>`
+  ).join("");
+  const d = DEMO_SYMBOLS[activeOcSym] || DEMO_SYMBOLS.NIFTY;
+  document.getElementById("ocTitle").textContent = `NSE v3 Option Chain OI Mirror — ${activeOcSym}`;
+  document.getElementById("ocMetaRow").innerHTML = `
+    <div class="kpi"><div class="kpi-l">Spot Price</div><div class="kpi-v num">₹${d.base.toLocaleString("en-IN")}</div></div>
+    <div class="kpi"><div class="kpi-l">PCR</div><div class="kpi-v num" style="color:${d.pcr>=1?'var(--green)':'var(--red)'};">${d.pcr}</div></div>
+    <div class="kpi"><div class="kpi-l">Max Pain</div><div class="kpi-v num">${d.maxPain}</div></div>
+    <div class="kpi"><div class="kpi-l">15m CoI Flow</div><div class="kpi-v" style="font-size:14px; color:var(--accent);">${d.coi}</div></div>`;
+  renderOcRows("appOcBox", activeOcSym);
+}
+
+function renderOcRows(targetId, sym = "NIFTY") {
+  const d = DEMO_SYMBOLS[sym] || DEMO_SYMBOLS.NIFTY;
+  const atm = Math.round(d.base / d.step) * d.step, offsets = [-3, -2, -1, 0, 1, 2, 3];
+  const ceW = [22, 34, 48, 66, 79, 98, 72], peW = [68, 92, 76, 88, 52, 36, 18];
+  const el = document.getElementById(targetId); if (!el) return;
+  el.innerHTML = offsets.map((o, idx) => {
+    const strike = atm + o * d.step;
+    const cl = Math.max(12, Math.round((d.step * 2.2) - o * d.step * 0.58)).toFixed(1);
+    const pl = Math.max(12, Math.round((d.step * 1.9) + o * d.step * 0.54)).toFixed(1);
+    const tag = o === 0 ? "ATM MP" : (o === 2 ? "CW" : (o === -2 ? "PW" : ""));
+    return `<div class="oc-row num ${o===0?'atm':''}">
+      <div style="display:flex; align-items:center; justify-content:flex-end; gap:6px;">
+        <span style="color:var(--muted); font-size:10px;">₹${cl}</span>
+        <div style="flex:1; display:flex; justify-content:flex-end;"><div class="oc-ce" style="width:${ceW[idx]}%;"></div></div>
+      </div>
+      <div style="text-align:center; font-weight:800;">${strike}${tag?`<div style="font-size:8.5px; color:var(--accent);">${tag}</div>`:""}</div>
+      <div style="display:flex; align-items:center; justify-content:flex-start; gap:6px;">
+        <div style="flex:1; display:flex; justify-content:flex-start;"><div class="oc-pe" style="width:${peW[idx]}%;"></div></div>
+        <span style="color:var(--muted); font-size:10px;">₹${pl}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function downloadAndroidApk() {
+  if (LAUNCH_CONFIG.apkDownloadUrl) window.open(LAUNCH_CONFIG.apkDownloadUrl, "_blank");
+}
+function openSignalDemoModal() { document.getElementById("sigModal").classList.add("show"); }
+function zeroTraceWipeWeb() {
+  localStorage.removeItem(STORE_KEY);
+  st = loadLocalState();
+  backToWebsite();
+  showToast("Local browser account session cleared.");
+}
+async function submitContact(e) {
+  e.preventDefault();
+  const dept = document.getElementById("cDept")?.value || "SUPPORT";
+  const nm = document.getElementById("cName")?.value.trim() || "";
+  const em = document.getElementById("cEmail")?.value.trim() || "";
+  const ref = document.getElementById("cRef")?.value.trim() || "";
+  const msg = document.getElementById("cMsg")?.value.trim() || "";
+  const btn = document.getElementById("cSubmitBtn");
+  const out = document.getElementById("cTicketResult");
+  if (btn) { btn.disabled = true; btn.textContent = "Creating Ticket..."; }
+  if (out) out.style.display = "none";
+
+  const isPay = /^pay_/i.test(ref);
+  const res = await apiPostSafe("/support-ticket", {
+    category: dept,
+    name: nm,
+    email: em,
+    broker: isPay ? "" : ref,
+    payment_id: isPay ? ref : "",
+    subject: `[${dept}] Website Ticket from ${nm || em}`,
+    message: msg,
+    source: "WEBSITE_FORM"
+  });
+
+  if (btn) { btn.disabled = false; btn.textContent = "Create Support Ticket"; }
+
+  if (!res.offline && res.ok) {
+    if (out) {
+      out.style.display = "block";
+      out.innerHTML = `<b>✓ Ticket ${res.ticket_id} Created!</b> Routed to <b>${res.department_email}</b>. Confirmation sent to <b>${em}</b>.`;
+    }
+    showToast(`Ticket ${res.ticket_id} created and routed to ${res.department_email}!`);
+    e.target.reset();
+    return;
+  }
+
+  const fallbackEmail = dept === "BILLING" ? LAUNCH_CONFIG.billingEmail : (dept === "GENERAL" ? LAUNCH_CONFIG.contactEmail : (dept === "LEGAL" ? LAUNCH_CONFIG.adminEmail : LAUNCH_CONFIG.supportEmail));
+  window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent("AstraTrade Pro Inquiry from " + nm)}&body=${encodeURIComponent("Name: " + nm + "\nEmail: " + em + "\nRef: " + ref + "\n\n" + msg)}`;
+  showToast("Opening email app to send directly to " + fallbackEmail);
+  e.target.reset();
+}
+
+async function loadDynamicAppConfig() {
+  try {
+    const res = await fetch(LAUNCH_CONFIG.apiBase + "/app-config", { cache: "default" });
+    if (!res.ok) return;
+    const cfg = await res.json();
+    if (!cfg || !cfg.ok) return;
+
+    if (cfg.apk_download_url) LAUNCH_CONFIG.apkDownloadUrl = cfg.apk_download_url;
+    if (cfg.app_latest_version) {
+      const vStr = "v" + String(cfg.app_latest_version).replace(/^v/i, "");
+      LAUNCH_CONFIG.latestVersion = vStr;
+      const vb = document.getElementById("apkVerBadge");
+      if (vb) vb.textContent = "NATIVE ANDROID APK " + vStr.toUpperCase();
+      const db = document.getElementById("btnDownloadApkMain");
+      if (db) db.textContent = `Download Android APK (${vStr})`;
+    }
+    if (cfg.billing_notice) {
+      const sn = document.getElementById("sebiDynamicNotice");
+      if (sn) sn.textContent = cfg.billing_notice;
+    }
+
+    const plans = Array.isArray(cfg.plans) ? cfg.plans : [];
+    for (const p of plans) {
+      const t = String(p.tier || "").toUpperCase();
+      if (!PLANS[t]) continue;
+      const price = Number(p.price_inr ?? PLANS[t].price);
+      const cyc = String(p.billing_cycle || "lifetime").toLowerCase();
+      const cycShort = cyc === "monthly" ? "/ month" : (cyc === "quarterly" ? "/ quarter" : (cyc === "yearly" ? "/ year" : "one-time"));
+      PLANS[t].price = price;
+      PLANS[t].cycle = cyc;
+      PLANS[t].billingLabel = p.billing_label || (cyc === "monthly" ? "Monthly Plan" : "One-Time Lifetime");
+      if (p.desc) PLANS[t].desc = p.desc;
+
+      if (t === "PRO") {
+        if (p.checkout_url && /^https:\/\//i.test(p.checkout_url)) LAUNCH_CONFIG.razorpayProUrl = p.checkout_url;
+        const pv = document.getElementById("priceProVal"), pc = document.getElementById("priceProCycle"), pb = document.getElementById("btnBuyPro");
+        if (pv) pv.textContent = "₹" + price.toLocaleString("en-IN");
+        if (pc) pc.textContent = cycShort;
+        if (pb) pb.textContent = `Buy Pro Trader — ₹${price.toLocaleString("en-IN")}${cyc === "monthly" ? "/mo" : ""}`;
+      }
+      if (t === "ENTERPRISE") {
+        if (p.checkout_url && /^https:\/\//i.test(p.checkout_url)) LAUNCH_CONFIG.razorpayEnterpriseUrl = p.checkout_url;
+        const ev = document.getElementById("priceEntVal"), ec = document.getElementById("priceEntCycle"), eb = document.getElementById("btnBuyEnt");
+        if (ev) ev.textContent = "₹" + price.toLocaleString("en-IN");
+        if (ec) ec.textContent = cycShort;
+        if (eb) eb.textContent = `Buy Enterprise Desk — ₹${price.toLocaleString("en-IN")}${cyc === "monthly" ? "/mo" : ""}`;
+      }
+    }
+  } catch (e) {}
+}
+
+const LEGAL_DOCS = {
+  terms: {
+    title: "Terms & Conditions (Zero Trading & Security Liability)",
+    html: `<p style="margin-bottom:8px;"><b>Effective Date:</b> December 2026 • By accessing or using the AstraTrade Pro Website or Native Android Application, you unconditionally agree to these Terms:</p>
+    <ol style="padding-left:18px; display:flex; flex-direction:column; gap:8px;">
+      <li><b>Software Tool Only (No Advice):</b> AstraTrade Pro is a self-directed, transparent white-box technical analytics and execution workbench. Neither the app nor its owner/developer is a SEBI-registered Investment Adviser (RIA), Research Analyst (RA), Portfolio Manager, or Stock Broker. Nothing in this app constitutes financial advice, tips, or a guarantee of profit.</li>
+      <li><b>Zero Liability for Trading Losses:</b> Trading in Indian Equities, Futures, and Options (F&amp;O) involves substantial risk of capital loss. <b>The owner, developer, and AstraTrade Pro shall NOT be liable under any circumstances</b> for any direct, indirect, incidental, or consequential trading losses, missed trades, order rejections, slippage, software bugs, internet outages, delayed market feeds, or broker API failures. You execute every trade at your sole risk and discretion.</li>
+      <li><b>Zero Liability for Account Hacking or Credential Sharing:</b> You are 100% responsible for keeping your broker API keys, API secrets, access tokens, MPIN/TOTP, and passwords strictly confidential. <b>Neither the owner nor the app is responsible if your trading or broker account gets hacked, compromised, or accessed without authorization</b>—especially if you share your API keys, tokens, or device with any third party, or use an insecure device/network.</li>
+      <li><b>User Regulatory Compliance:</b> You are solely responsible for complying with your stock broker's API terms, SEBI/NSE/BSE circulars (including Static IP whitelisting, daily 2FA login, and order-rate limits), and all applicable Indian income tax / STT obligations.</li>
+      <li><b>License Scope:</b> Starter is Paper Mode only with zero brokerage connectivity. Pro Trader is licensed for 1 brokerage account with core Index F&amp;O single-leg execution. Enterprise Desk unlocks all features across all Indian market segments and up to 5 brokerage accounts. Sharing or reselling license keys is prohibited.</li>
+    </ol>`
+  },
+  privacy: {
+    title: "Privacy Policy (Zero Data Collection & Local Encryption)",
+    html: `<ul style="padding-left:18px; display:flex; flex-direction:column; gap:8px;">
+      <li><b>Zero Broker Credential Storage:</b> AstraTrade Pro does <b>NOT</b> transmit, store on external servers, sell, or monetize your broker API keys, trading positions, or P&amp;L history.</li>
+      <li><b>Local-Only Vault Encryption:</b> Your password is hashed locally using salted PBKDF2-SHA256. Your broker credentials are encrypted locally on your Android device (Authenticated Encrypt-then-MAC).</li>
+      <li><b>Zero Ads &amp; Zero Trackers:</b> Our website and Android app contain zero advertisements, zero ad pixels, and zero third-party analytics trackers.</li>
+      <li><b>Zero-Trace Wipe:</b> You may permanently overwrite and erase all local credentials and account data at any time inside the app.</li>
+    </ul>`
+  },
+  refund: {
+    title: "Refund & Cancellation Policy",
+    html: `<ul style="padding-left:18px; display:flex; flex-direction:column; gap:8px;">
+      <li><b>Try Free Before You Buy:</b> Our <b>Starter Plan (₹0 Forever)</b> lets you test the app in Paper Mode risk-free before purchasing a paid plan.</li>
+      <li><b>Digital Software Licenses (Non-Refundable):</b> Pro Trader and Enterprise Desk are digital software licenses (Monthly or Lifetime, as selected at checkout) cryptographically bound to your email address. Once a license key is generated and delivered, <b>all sales are final and non-refundable</b>.</li>
+      <li><b>Duplicate Payment:</b> If you were accidentally charged twice for the same order, contact <b>${LAUNCH_CONFIG.billingEmail}</b> within 48 hours with your Razorpay Payment ID for a full refund of the duplicate transaction within 5–7 business days.</li>
+    </ul>`
+  },
+  sebi: {
+    title: "SEBI & Indian Market Risk Disclosure",
+    html: `<ul style="padding-left:18px; display:flex; flex-direction:column; gap:8px;">
+      <li><b>SEBI F&amp;O Risk Disclosure:</b> Per SEBI studies, 9 out of 10 individual traders in equity Futures and Options incur net losses. On average, loss makers register net trading losses close to ₹50,000+ plus transaction costs.</li>
+      <li><b>White-Box Transparency:</b> All indicators and risk rules in AstraTrade Pro are 100% transparent and user-configurable (White-Box). Past backtest or Time Machine Monte Carlo results do not guarantee future performance.</li>
+      <li><b>Broker API &amp; Static IP Rules (SEBI Apr 2026 &amp; NSE/INSP/77559):</b> Under SEBI's Retail Algorithmic Trading framework and NSE Circular NSE/INSP/77559 (Nov 20, 2026), broker API sessions require daily OAuth/2FA login, client-side Static IP access is limited strictly to eligible self-directed tech-savvy investors who complete their broker's undertaking, and order placement must remain within exchange rate limits (&lt; 10 OPS). Compliance/legal queries: <b>${LAUNCH_CONFIG.adminEmail}</b>.</li>
+    </ul>`
+  }
+};
+
+function openLegalModal(tab = "terms") {
+  const doc = LEGAL_DOCS[tab] || LEGAL_DOCS.terms;
+  document.getElementById("legalTitle").textContent = doc.title;
+  document.getElementById("legalBody").innerHTML = doc.html;
+  ["terms", "privacy", "refund", "sebi"].forEach(k => {
+    const b = document.getElementById("lt-" + k);
+    if (b) b.className = "btn btn-sm " + (k === tab ? "btn-primary" : "");
+  });
+  document.getElementById("legalModal").classList.add("show");
+}
+function closeLegalModal() { document.getElementById("legalModal").classList.remove("show"); }
+
+initSliderDots();
+renderOcRows("heroOcPreview", "NIFTY");
+syncWebsiteAuthUi();
+loadDynamicAppConfig();
+setTimeout(() => drawRealisticCandles("heroMiniChart", "NIFTY", "5m", true), 120);
+</script>
+<script src="/support-bot.js" defer></script>
+</body>
+</html>
