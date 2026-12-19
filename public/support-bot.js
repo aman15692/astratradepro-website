@@ -44,7 +44,7 @@
       title: "Connecting Zerodha Kite Connect",
       reply:
         "<b>Zerodha Kite 4-Step Setup:</b><br/>" +
-        "1. Go to <code>developers.kite.trade</code> → Create App and set Redirect URL to:<br/><code>http://127.0.0.1:8765/kite/callback</code><br/>" +
+        "1. Go to <code>developers.kite.trade</code> → Create App and set Redirect URL to:<br/><code>http://127.0.0.1:8765/kite/callback</code> (HTTPS-capable apps: <code>https://ios.astratradepro.in/kite/callback</code>)<br/>" +
         "2. Whitelist your <b>Detected Public IP</b> (shown inside Broker Vault) under Kite Profile → IP Whitelist.<br/>" +
         "3. Inside Android App → <b>Broker Vault</b> → select <b>Zerodha Kite</b>, enter API Key & API Secret, tap <b>Open 2FA Login</b>.<br/>" +
         "4. Complete Kite 2FA — the app auto-captures <code>request_token</code> and encrypts your daily token locally.",
@@ -75,13 +75,14 @@
     },
     {
       id: "ios_iphone",
-      tags: ["ios", "iphone", "ipad", "apple", "safari", "app store", "testflight", "mac"],
-      title: "iPhone / iPad (iOS) Availability",
+      tags: ["ios", "iphone", "ipad", "apple", "safari", "app store", "testflight", "mac", "pwa"],
+      title: "iPhone / iPad (iOS) Safari PWA Access",
       reply:
-        "<b>AstraTrade Pro currently runs on Android (8.0+) only.</b><br/>" +
-        "&bull; An iPhone / iPad (iOS) version is <b>not live yet</b> — please do not buy a paid license unless you have an Android smartphone.<br/>" +
-        "&bull; You can preview the simulated UI Dry Demo for free or join the priority <b>iOS Waitlist</b> by tapping <b>iPhone / iOS Status &amp; Waitlist</b> on the homepage.",
-      link: { text: "Open iOS Status & Waitlist", href: "/#android" }
+        "iPhone &amp; iPad users can access AstraTrade Pro via the <b>Safari PWA shell</b> at <code>https://ios.astratradepro.in</code> (₹0/month, no credit card required):<br/><br/>" +
+        "1. Open <code>https://ios.astratradepro.in</code> in <b>Safari</b> and verify your 6-digit Email OTP.<br/>" +
+        "2. Tap <b>Share (↑) &rarr; Add to Home Screen &rarr; Add</b> for standalone launch.<br/>" +
+        "3. <b>Scope:</b> Currently provides auth &amp; 1-click manual review (Android APK <code>v12.14</code> keeps the full local engine &amp; background scanner).",
+      link: { text: "Open iOS Usage Guide", href: "/guide.html#ios-pwa" }
     },
     {
       id: "apk_install",

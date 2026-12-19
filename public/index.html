@@ -483,10 +483,11 @@
 
 <!-- ==================== MAIN WEBSITE ==================== -->
 <div id="publicSite">
-  <div id="iosVisitorBar" style="display:none; background:linear-gradient(90deg, rgba(245,158,11,0.20), rgba(244,63,94,0.18)); border-bottom:1px solid rgba(251,191,36,0.55); padding:9px 14px; font-size:12px; color:#fef3c7; text-align:center; line-height:1.45;">
-    <b>&#128241; Visiting from iPhone / iPad:</b> AstraTrade Pro&rsquo;s live trading app currently runs on <b>Android (8.0+)</b> only.
-    <a href="javascript:void(0)" onclick="openDryDemo('desk')" style="color:#38bdf8; font-weight:800; text-decoration:underline; margin-left:6px;">Preview UI Dry Demo (Free)</a> &bull;
-    <a href="javascript:void(0)" onclick="openIosModal()" style="color:#34d399; font-weight:800; text-decoration:underline;">Join iOS Waitlist &rarr;</a>
+  <div id="iosVisitorBar" style="display:none; background:linear-gradient(90deg, rgba(14,165,233,0.20), rgba(16,185,129,0.18)); border-bottom:1px solid rgba(56,189,248,0.55); padding:9px 14px; font-size:12px; color:#e0f2fe; text-align:center; line-height:1.45;">
+    <b>&#128241; Visiting from iPhone / iPad:</b> Launch the Safari PWA shell at
+    <a href="https://ios.astratradepro.in" target="_blank" rel="noopener" style="color:#38bdf8; font-weight:800; text-decoration:underline; margin-left:4px;">ios.astratradepro.in (&#8377;0/mo)</a> &bull;
+    <a href="/guide.html#ios-pwa" style="color:#34d399; font-weight:800; text-decoration:underline;">How to Install</a> &bull;
+    <a href="javascript:void(0)" onclick="openIosModal()" style="color:#fde68a; font-weight:800; text-decoration:underline;">TestFlight Waitlist</a>
   </div>
   <div class="ticker-bar num">
     <div class="ticker-track" id="marqueeTrack"></div>
@@ -844,7 +845,7 @@
       <div class="sec-head reveal">
         <span class="badge b-amber" id="pricingTopBadge">TRANSPARENT PRICING • NO HIDDEN FEES</span>
         <h2 class="sec-title">Simple, Transparent Plans.</h2>
-        <p class="sec-sub">For <b>Android 8.0+ smartphones</b> (iPhone/iOS coming soon). Start free on Starter, go live on Pro Trader, or unlock every institutional module on Enterprise Desk.</p>
+        <p class="sec-sub">For <b>Android 8.0+ smartphones</b> (iPhone/iPad live via Safari PWA at <a href="https://ios.astratradepro.in" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">ios.astratradepro.in</a>). Start free on Starter, go live on Pro Trader, or unlock every institutional module on Enterprise Desk.</p>
       </div>
 
       <div class="sale-banner" id="saleBannerBox">
@@ -1342,7 +1343,8 @@
         You can explore the simulated interface preview right in Safari on iPhone (sample data only — no live broker connection).
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-sm" type="button" onclick="closeIosModal(); openDryDemo('desk');">Open Simulated UI Demo &rarr;</button>
+        <a class="btn btn-sm btn-primary" href="https://ios.astratradepro.in" target="_blank" rel="noopener">Launch iOS Safari PWA &rarr;</a>
+        <button class="btn btn-sm" type="button" onclick="closeIosModal(); openDryDemo('desk');">Open Simulated UI Demo</button>
       </div>
     </div>
 
