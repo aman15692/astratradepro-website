@@ -17,13 +17,13 @@
   const KB = [
     {
       id: "signup_signin",
-      tags: ["sign up", "signup", "sign in", "signin", "login", "log in", "account", "register", "password", "forgot", "locked", "browser", "no account found"],
-      title: "Sign Up, Sign In & Account Help",
+      tags: ["sign up", "signup", "sign in", "signin", "login", "log in", "account", "register", "password", "forgot", "locked", "browser", "no account found", "otp", "trial", "15 day", "free trial"],
+      title: "Email OTP Sign In & 15-Day Free Enterprise Trial",
       reply:
-        "AstraTrade Pro uses <b>Zero-Knowledge Local Security</b> (PBKDF2-SHA256) so we never store your password on external servers:<br/><br/>" +
-        "1. <b>First time on a browser or phone?</b> Tap <b>Sign Up</b> (not Sign In) with your Name, Email & 8+ char password.<br/>" +
-        "2. <b>Website vs Android APK:</b> Your website browser account and Android APK account are stored locally on each device. Simply sign up with the <b>same email address</b> in both, and paste your license key to sync your tier!<br/>" +
-        "3. <b>Locked out or forgot password?</b> Wait 15 mins after 5 failed attempts, or use <b>Zero-Trace Wipe</b> (Android) / clear site data (Web) and Sign Up fresh using the same email + your license key from <code>activation@astratradepro.in</code>.",
+        "AstraTrade Pro uses <b>Passwordless 6-Digit Email OTP</b> — zero passwords stored anywhere, synced automatically across <b>astratradepro.in</b> and the <b>Android APK</b>:<br/><br/>" +
+        "1. <b>New user?</b> Enter your Name &amp; Email and verify the 6-digit code from <code>activation@astratradepro.in</code> to unlock your <b>15-Day Free Enterprise Trial</b> automatically (no card required).<br/>" +
+        "2. <b>Website + Android Sync:</b> Sign in with the <b>same email OTP</b> inside the Android APK — your active trial or paid license syncs automatically while your broker API keys stay strictly encrypted on your phone.<br/>" +
+        "3. <b>Code not arriving?</b> Check Spam/Promotions for <code>activation@astratradepro.in</code> or tap <b>Resend Code</b>.",
       link: { text: "Open Full Account Guide", href: "/guide.html#getting-started" }
     },
     {
@@ -79,7 +79,7 @@
       title: "iPhone / iPad (iOS) Availability",
       reply:
         "<b>AstraTrade Pro currently runs on Android (8.0+) only.</b><br/>" +
-        "&bull; An iPhone / iPad (iOS) version is <b>not live yet</b> — please do not buy a paid license unless you have an Android smartphone.<br/>" +
+        "&bull; An iPhone / iPad (iOS) app is <b>not live yet</b> — please do not buy a paid license unless you have an Android smartphone.<br/>" +
         "&bull; You can preview the simulated UI Dry Demo for free or join the priority <b>iOS Waitlist</b> by tapping <b>iPhone / iOS Status &amp; Waitlist</b> on the homepage.",
       link: { text: "Open iOS Status & Waitlist", href: "/#android" }
     },
@@ -116,7 +116,7 @@
           `• ${fmt("STARTER", "Starter")}: Paper Mode across 4 core indices.<br/>` +
           `• ${fmt("PRO", "Pro Trader")}: 1 live broker + Core Index F&O single-leg + Auto Broker SL.<br/>` +
           `• ${fmt("ENTERPRISE", "Enterprise Desk")}: Up to 5 brokers, All Indian Markets, Screener, Strategy Lab, Time Machine, Hedged Spreads & GTT OCO.<br/><br/>` +
-          `For receipts, upgrades, or duplicate-charge refunds (within 48 hrs), raise a <b>Billing Ticket</b> or email <code>billing@astratradepro.in</code> with your Razorpay Payment ID.`
+          `Every new Email OTP signup includes a <b>15-Day Free Enterprise Trial</b> (zero card required). For receipts, upgrades, or duplicate-charge refunds (within 48 hrs), raise a <b>Billing Ticket</b> or email <code>billing@astratradepro.in</code> with your Razorpay Payment ID.`
         );
       },
       link: { text: "View Live Plans & Offers", href: "/#pricing" }

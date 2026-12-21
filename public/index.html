@@ -4,15 +4,53 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob: https://i.ytimg.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https:;" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="canonical" href="https://astratradepro.in/" />
+<meta name="description" content="AstraTrade Pro is a self-directed Android trading desk for Indian Stocks, ETFs, and F&O. Includes a 15-day free Enterprise trial, 6-timeframe radar, live NSE Option Chain OI, Astra Co-Pilot risk caps, and on-device encrypted 9-broker support." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AstraTrade Pro" />
+<meta property="og:title" content="AstraTrade Pro — Android Trading Desk for Indian Stocks, ETFs &amp; F&amp;O" />
+<meta property="og:description" content="Start a 15-day free Enterprise trial (no card required). 6-timeframe NIFTY/BANKNIFTY radar, live NSE Option Chain OI, daily loss caps, and 100% on-device encrypted broker keys." />
+<meta property="og:url" content="https://astratradepro.in/" />
+<meta property="og:image" content="https://astratradepro.in/icon-512.png" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="AstraTrade Pro — Android Trading Desk for Indian F&amp;O &amp; Equities" />
+<meta name="twitter:description" content="6-timeframe radar, live NSE Option Chain OI, hard daily loss caps, and 9 Indian brokers encrypted locally on your Android phone." />
+<meta name="twitter:image" content="https://astratradepro.in/icon-512.png" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="theme-color" content="#040710" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="AstraTrade Pro" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/manifest.webmanifest" />
-<title>AstraTrade Pro — Indian Stocks, ETFs &amp; F&amp;O Trading Desk | Native Android App</title>
+<title>AstraTrade Pro — Android Trading Desk for Indian Stocks, ETFs &amp; F&amp;O</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AstraTrade Pro",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Android 8.0+",
+  "url": "https://astratradepro.in/",
+  "image": "https://astratradepro.in/icon-512.png",
+  "description": "Self-directed Android trading analytics, 6-timeframe radar, live NSE Option Chain OI, and on-device encrypted 9-broker workbench for Indian Stocks, ETFs, and F&O.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AstraTrade Pro",
+    "url": "https://astratradepro.in/",
+    "logo": "https://astratradepro.in/icon-512.png",
+    "email": "support@astratradepro.in"
+  }
+}
+</script>
 <style>
   :root {
     --bg: #040710;
@@ -92,10 +130,11 @@
   .nav-inner { max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
   .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .logo-box {
-    width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #0ea5e9, #6366f1);
-    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #fff;
-    box-shadow: 0 6px 22px rgba(14,165,233,0.38);
+    width: 38px; height: 38px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(56,189,248,0.35); box-shadow: 0 6px 18px rgba(14,165,233,0.28);
   }
+  .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .brand-name { font-size: 16.5px; font-weight: 900; letter-spacing: -0.3px; }
   .brand-sub { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.7px; }
   .nav-links { display: flex; align-items: center; gap: 20px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
@@ -495,7 +534,7 @@
   <header class="nav">
     <div class="nav-inner">
       <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <div class="logo-box">AT</div>
+        <div class="logo-box"><img src="/logo.png" alt="AstraTrade Pro" width="38" height="38" /></div>
         <div>
           <div class="brand-name">AstraTrade Pro</div>
           <div class="brand-sub">Zero-Ad • Zero-Data • Analytics Desk</div>
@@ -528,7 +567,7 @@
     <div class="mob-nav-drawer" id="mobNavDrawer">
       <a href="#screenshots" onclick="closeMobileNav()">Real App Screenshots (v12.14) <span>&rarr;</span></a>
       <a href="#videos" onclick="closeMobileNav()">Video Walkthrough &amp; Shorts <span>&rarr;</span></a>
-      <a href="#features" onclick="closeMobileNav()">Institutional Features <span>&rarr;</span></a>
+      <a href="#features" onclick="closeMobileNav()">Trading Features <span>&rarr;</span></a>
       <a href="#pricing" onclick="closeMobileNav()">Plans &amp; Pricing <span>&rarr;</span></a>
       <a href="/guide.html" onclick="closeMobileNav()">9-Broker API Setup Guide <span>&rarr;</span></a>
       <a href="#android" onclick="closeMobileNav()">Download Android APK (v12.14) <span>&rarr;</span></a>
@@ -592,9 +631,9 @@
   <section class="hero" id="preview">
     <div class="container hero-grid">
       <div class="reveal in">
-        <span class="badge b-green" id="heroBillingPill"><span class="pulse"></span> SELF-DIRECTED ANALYTICS • ZERO ADS • ZERO DATA TRACKING</span>
-        <h1>Trade Indian <span class="grad-txt">Stocks, ETFs &amp; F&amp;O</span> With Institutional Precision.</h1>
-        <p>Run the complete 6-Timeframe Radar, Live NSE v3 Option Chain OI, Candlestick Pattern Reader, Time Machine Monte Carlo Odds, and Astra Co-Pilot Discipline locally on your <b>Native Android App</b>.</p>
+        <span class="badge b-green" id="heroBillingPill"><span class="pulse"></span> ANDROID 8.0+ • 15-DAY FREE ENTERPRISE TRIAL • ZERO ADS</span>
+        <h1>Trade Indian <span class="grad-txt">Stocks, ETFs &amp; F&amp;O</span> With Discipline, Not Guesswork.</h1>
+        <p>NIFTY &amp; BANKNIFTY 6-timeframe radar, live NSE Option Chain OI, hard daily loss caps, and 9 Indian brokers running locally on your <b>Android phone</b>. Start with a <b>15-day free Enterprise trial</b> — no card required, Paper Mode on by default.</p>
         <div class="hero-btns">
           <button class="btn btn-lg btn-primary" id="heroSignupBtn" onclick="openAuth('signup')">Sign Up Free &rarr;</button>
           <button class="btn btn-lg btn-success" onclick="openDryDemo('desk')">Explore Interactive Dry Demo</button>
@@ -603,7 +642,7 @@
         <div class="hero-stats">
           <div><div class="hs-v">Starter</div><div class="hs-l">Free Paper Mode</div></div>
           <div><div class="hs-v">Pro Trader</div><div class="hs-l">Core Live Index F&amp;O</div></div>
-          <div><div class="hs-v">Enterprise</div><div class="hs-l">All Institutional Modules</div></div>
+          <div><div class="hs-v">Enterprise</div><div class="hs-l">15-Day Free Trial</div></div>
           <div><div class="hs-v">0 Ads</div><div class="hs-l">100% Local Encrypted</div></div>
         </div>
       </div>
@@ -822,7 +861,7 @@
       <div class="sec-head reveal">
         <span class="badge b-purple">COMPLETE TRADING TOOLKIT</span>
         <h2 class="sec-title">Built for Focused Indian F&amp;O &amp; Equity Traders</h2>
-        <p class="sec-sub">Start with core Index F&amp;O execution on Pro Trader, or unlock the full institutional suite on Enterprise Desk.</p>
+        <p class="sec-sub">Start with core Index F&amp;O on Pro Trader, or unlock every screener, backtest, and multi-broker tool on Enterprise Desk.</p>
       </div>
       <div class="grid-3">
         <div class="feat-card reveal"><div class="feat-ic">6x</div><h3>6-Timeframe Radar (1m–30m)</h3><p>Top-down 30m &amp; 15m structure, 5m VWAP/EMA value, 1m–3m price-action triggers, heavyweight breadth &amp; India VIX monitoring.</p></div>
@@ -844,7 +883,7 @@
       <div class="sec-head reveal">
         <span class="badge b-amber" id="pricingTopBadge">TRANSPARENT PRICING • NO HIDDEN FEES</span>
         <h2 class="sec-title">Simple, Transparent Plans.</h2>
-        <p class="sec-sub">For <b>Android 8.0+ smartphones</b> (iPhone/iOS coming soon). Start free on Starter, go live on Pro Trader, or unlock every institutional module on Enterprise Desk.</p>
+        <p class="sec-sub">Built for <b>Android 8.0+ smartphones</b> (iPhone/iOS coming later). Every new signup includes a <b>15-Day Free Enterprise Trial</b> (no card required) before choosing Starter, Pro Trader, or Enterprise Desk.</p>
       </div>
 
       <div class="sale-banner" id="saleBannerBox">
@@ -921,9 +960,9 @@
             <span id="priceEntCycle" style="font-size:13px; color:var(--purple); font-weight:700;"></span>
           </div>
           <div class="sale-save-note" id="saleEntNote" style="display:none;"></div>
-          <p style="font-size:12.5px; color:var(--text-2);" id="descEnt">Every institutional feature unlocked across all Indian market segments.</p>
+          <p style="font-size:12.5px; color:var(--text-2);" id="descEnt">Every trading, screening, backtesting, and multi-broker module unlocked across all Indian market segments.</p>
           <ul class="price-list">
-            <li class="yes"><b>ALL Institutional Features Unlocked</b></li>
+            <li class="yes"><b>All Advanced Modules Unlocked</b> (15-Day Free Trial on Signup)</li>
             <li class="yes"><b>All Indian Markets:</b> Index F&amp;O + Stock F&amp;O + NSE Stocks (CNC/MIS) + ETFs (Unlimited Watchlist)</li>
             <li class="yes"><b>Up to 5 Broker Accounts</b> + Custom Webhook Bridge</li>
             <li class="yes">Automated <b>Multi-Leg Hedged Spreads</b> + <b>Zerodha GTT OCO</b> + True 3m Structural Trail</li>
@@ -1075,7 +1114,7 @@
       <div>
         <span class="badge b-green" id="apkVerBadge">NATIVE ANDROID APK v12.14</span>
         <h2 class="sec-title" style="text-align:left;">How to Start in 3 Simple Steps</h2>
-        <p style="color:var(--text-2); margin-bottom:18px;">Download the Native Android App on your phone, sign up to start risk-free in Paper Mode, and activate your license key whenever you are ready to connect your broker.</p>
+        <p style="color:var(--text-2); margin-bottom:18px;">Download the Android app, sign in with your 6-digit Email OTP to unlock your <b>15-day free Enterprise trial</b> (boots safely in Paper Mode), and connect your broker whenever you are ready.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnDownloadApkMain" onclick="downloadAndroidApk()">Download Android APK (v12.14)</button>
           <button class="btn" onclick="openIosModal()">iPhone / iOS Status &amp; Waitlist</button>
@@ -1088,7 +1127,7 @@
         <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--text-2);">
           <div><b>1. Sign In with Email OTP &amp; Download APK:</b> Enter your email on this page to verify with a 6-digit code (zero passwords needed) and install the Android APK.</div>
           <div><b>2. Same Email Syncs Automatically:</b> Sign in inside the Android app with the same Email OTP — your account and any active paid license sync automatically while your broker API keys stay 100% local on your phone.</div>
-          <div><b>3. Upgrade Anytime:</b> Start risk-free in Paper Mode, or pick Pro Trader / Enterprise Desk for instant email-bound activation.</div>
+          <div><b>3. 15-Day Free Enterprise Trial Included:</b> Every new signup gets 15 days of Enterprise Desk automatically (zero card required). Continue free on Starter Paper Mode or upgrade anytime.</div>
           <div><b>4. Automatic In-App Updates:</b> Starting in v12.14, AstraTrade Pro auto-detects future builds, downloads the signed APK inside the app, and launches Android install in 1 tap.</div>
         </div>
       </div>
@@ -1166,7 +1205,7 @@
   <footer>
     <div class="container" style="display:flex; flex-direction:column; gap:14px;">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div><b style="color:#fff;">AstraTrade Pro</b> — Zero-Ad, Zero-Data-Retention White-Box Trading Workbench.</div>
+        <div><b style="color:#fff;">AstraTrade Pro</b> — Built independently in Bengaluru by <b>Aman Kumar</b> for self-directed Indian F&amp;O and equity traders who want on-device broker key privacy, transparent rules, and hard risk limits.</div>
         <div style="display:flex; flex-wrap:wrap; gap:14px; font-weight:700; color:var(--accent);">
           <a href="/guide.html">User &amp; Broker Guide</a>
           <a href="javascript:void(0)" onclick="openLegalModal('terms')">Terms &amp; Conditions</a>
@@ -1187,7 +1226,7 @@
   <div class="app-shell">
     <aside class="app-side">
       <div class="brand" style="padding-bottom:14px; border-bottom:1px solid var(--border); margin-bottom:14px;" onclick="backToWebsite()">
-        <div class="logo-box">AT</div>
+        <div class="logo-box"><img src="/logo.png" alt="AstraTrade Pro" width="38" height="38" /></div>
         <div>
           <div class="brand-name">AstraTrade Pro</div>
           <div class="brand-sub" id="sidePlanLbl">STARTER</div>
@@ -1305,7 +1344,7 @@
             <div class="panel">
               <h3 style="margin-bottom:8px;">Ready for Live Trading?</h3>
               <p style="font-size:13px; color:var(--text-2); line-height:1.65; margin-bottom:14px;">
-                This website desk is an interactive dry-demo preview. For live NSE feeds, live NSE v3 Option Chain, and broker execution, install the <b id="demoApkVerTxt">Native Android APK (v12.10)</b> and activate your license key inside the app.
+                This website desk is an interactive dry-demo preview. For live NSE feeds, live NSE v3 Option Chain, and broker execution, install the <b id="demoApkVerTxt">Native Android APK (v12.14)</b> and activate your license key inside the app.
               </p>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn btn-primary" id="btnDownloadApkDemo" onclick="downloadAndroidApk()">Download Android APK (v12.14)</button>
@@ -1628,7 +1667,7 @@ const LocalAuthCrypto = (() => {
 const PLANS = {
   STARTER:    { tier: "STARTER",    name: "Starter",         price: 0,    originalPrice: null, saleActive: false, saleBadge: "", saleEndsText: "", cycle: "free", billingLabel: "Free Forever", desc: "Paper Mode only — test charts & 4 core indices risk-free" },
   PRO:        { tier: "PRO",        name: "Pro Trader",      price: null, originalPrice: null, saleActive: false, saleBadge: "", saleEndsText: "", cycle: "",     billingLabel: "",             desc: "Essential Live Tier — 1 broker + Core Index F&O single-leg + Auto Broker SL" },
-  ENTERPRISE: { tier: "ENTERPRISE", name: "Enterprise Desk", price: null, originalPrice: null, saleActive: false, saleBadge: "", saleEndsText: "", cycle: "",     billingLabel: "",             desc: "All Institutional Features — All Indian Markets, 5 Brokers, Screener, Time Machine, Strategy Lab, Hedged Spreads, GTT OCO & Journal" }
+  ENTERPRISE: { tier: "ENTERPRISE", name: "Enterprise Desk", price: null, originalPrice: null, saleActive: false, saleBadge: "", saleEndsText: "", cycle: "",     billingLabel: "",             desc: "Full Suite — All Indian Markets, 5 Brokers, Screener, Time Machine, Strategy Lab, Hedged Spreads, GTT OCO & Journal" }
 };
 const CFG_CACHE_KEY = "astratrade_live_app_config_v35";
 
