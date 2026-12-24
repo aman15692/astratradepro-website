@@ -2333,7 +2333,7 @@ async function submitContact(e) {
     return;
   }
 
-  const fallbackEmail = dept === "BILLING" ? LAUNCH_CONFIG.billingEmail : (dept === "GENERAL" ? LAUNCH_CONFIG.contactEmail : (dept === "LEGAL" ? LAUNCH_CONFIG.adminEmail : LAUNCH_CONFIG.supportEmail));
+  const fallbackEmail = dept === "BILLING" ? LAUNCH_CONFIG.supportEmail : (dept === "GENERAL" ? LAUNCH_CONFIG.contactEmail : (dept === "LEGAL" ? LAUNCH_CONFIG.adminEmail : LAUNCH_CONFIG.supportEmail));
   window.location.href = `mailto:${fallbackEmail}?subject=${encodeURIComponent("AstraTrade Pro Inquiry from " + nm)}&body=${encodeURIComponent("Name: " + nm + "\nEmail: " + em + "\nRef: " + ref + "\n\n" + msg)}`;
   showToast("Opening email app to send directly to " + fallbackEmail);
   e.target.reset();
@@ -2532,7 +2532,7 @@ const LEGAL_DOCS = {
     html: `<ul style="padding-left:18px; display:flex; flex-direction:column; gap:8px;">
       <li><b>Try Free Before You Buy:</b> Our <b>Starter Plan (₹0 Forever)</b> lets you test the app in Paper Mode risk-free before purchasing a paid plan.</li>
       <li><b>Digital Software Licenses (Non-Refundable):</b> Pro Trader and Enterprise Desk are digital software licenses (Monthly or Lifetime, as selected at checkout) cryptographically bound to your email address. Once a license key is generated and delivered, <b>all sales are final and non-refundable</b>.</li>
-      <li><b>Duplicate Payment:</b> If you were accidentally charged twice for the same order, contact <b>${LAUNCH_CONFIG.billingEmail}</b> within 48 hours with your Razorpay Payment ID for a full refund of the duplicate transaction within 5–7 business days.</li>
+      <li><b>Duplicate Payment:</b> If you were accidentally charged twice for the same order, contact <b>${LAUNCH_CONFIG.supportEmail}</b> within 48 hours with your Razorpay Payment ID for a full refund of the duplicate transaction within 5–7 business days.</li>
     </ul>`
   },
   sebi: {
