@@ -553,11 +553,6 @@
 
 <!-- ==================== MAIN WEBSITE ==================== -->
 <div id="publicSite">
-  <div id="iosVisitorBar" style="display:none; background:linear-gradient(90deg, rgba(245,158,11,0.20), rgba(244,63,94,0.18)); border-bottom:1px solid rgba(251,191,36,0.55); padding:9px 14px; font-size:12px; color:#fef3c7; text-align:center; line-height:1.45;">
-    <b>&#128241; Visiting from iPhone / iPad:</b> AstraTrade Pro&rsquo;s live trading app currently runs on <b>Android (8.0+)</b> only.
-    <a href="javascript:void(0)" onclick="openDryDemo('desk')" style="color:#38bdf8; font-weight:800; text-decoration:underline; margin-left:6px;">Preview UI Dry Demo (Free)</a> &bull;
-    <a href="javascript:void(0)" onclick="openIosModal()" style="color:#34d399; font-weight:800; text-decoration:underline;">Join iOS Waitlist &rarr;</a>
-  </div>
   <div class="ticker-bar num">
     <div class="ticker-track" id="marqueeTrack"></div>
   </div>
@@ -596,12 +591,12 @@
       <button type="button" class="mob-menu-btn" id="mobMenuBtn" aria-label="Open Navigation Menu" onclick="toggleMobileNav()">&#9776;</button>
     </div>
     <div class="mob-nav-drawer" id="mobNavDrawer">
-      <a href="#screenshots" onclick="closeMobileNav()">Real App Screenshots (v12.14) <span>&rarr;</span></a>
+      <a href="#screenshots" onclick="closeMobileNav()">Real App Screenshots <span>&rarr;</span></a>
       <a href="#videos" onclick="closeMobileNav()">Video Walkthrough &amp; Shorts <span>&rarr;</span></a>
       <a href="#features" onclick="closeMobileNav()">Trading Features <span>&rarr;</span></a>
       <a href="#pricing" onclick="closeMobileNav()">Plans &amp; Pricing <span>&rarr;</span></a>
       <a href="/guide.html" onclick="closeMobileNav()">9-Broker API Setup Guide <span>&rarr;</span></a>
-      <a href="#android" onclick="closeMobileNav()">Download Android APK (v12.14) <span>&rarr;</span></a>
+      <a href="#android" onclick="closeMobileNav()">Download Android APK <span>&rarr;</span></a>
       <a href="#contact" onclick="closeMobileNav()">Support &amp; Ticket Desk <span>&rarr;</span></a>
       <button type="button" class="btn-success" style="color:#fff; justify-content:center;" onclick="closeMobileNav(); openDryDemo('desk')">Explore Interactive Dry Demo</button>
     </div>
@@ -623,7 +618,7 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-success" onclick="openDryDemo('desk')">Open Interactive Dry Demo &rarr;</button>
             <button class="btn btn-primary" onclick="downloadAndroidApk()">Download Android APK</button>
-            <button class="btn" onclick="openIosModal()">iPhone / iOS App</button>
+            
             <a class="btn" href="/guide.html">User &amp; Broker Guide</a>
           </div>
         </div>
@@ -795,7 +790,7 @@
   <section class="section" id="screenshots" style="padding-top:24px;">
     <div class="container">
       <div class="sec-head reveal">
-        <span class="badge b-blue"><span class="pulse"></span> INSIDE ASTRATRADE PRO • v12.14</span>
+        <span class="badge b-blue"><span class="pulse"></span> INSIDE ASTRATRADE PRO • <span class="js-live-ver">LATEST</span></span>
         <h2 class="sec-title">Explore All 11 Workspaces in One App</h2>
         <p class="sec-sub">Real captures from our Android app — tap any workspace to inspect it, or tap the phone screen to zoom full-screen.</p>
       </div>
@@ -815,7 +810,7 @@
               Monitor Available Broker Cash, Net P&amp;L after charges, Open MTM, India VIX sentiment, and 6-Timeframe Radar scores on one clean screen.
             </p>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-sm btn-primary" onclick="downloadAndroidApk()">Download APK (v12.14)</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="downloadAndroidApk()">Download APK (<span class="js-live-ver">Latest</span>)</button>
               <button type="button" class="btn btn-sm" onclick="openShotLightbox()">&#128269; Full-Screen Zoom</button>
               <button type="button" class="btn btn-sm btn-success" onclick="openDryDemo('desk')">Try Dry Demo</button>
             </div>
@@ -914,7 +909,7 @@
       <div class="sec-head reveal">
         <span class="badge b-amber" id="pricingTopBadge">TRANSPARENT PRICING • NO HIDDEN FEES</span>
         <h2 class="sec-title">Simple, Transparent Plans.</h2>
-        <p class="sec-sub">Built for <b>Android 8.0+ smartphones</b> (iPhone/iOS coming later). Every new signup includes a <b>15-Day Free Enterprise Trial</b> (no card required) before choosing Starter, Pro Trader, or Enterprise Desk.</p>
+        <p class="sec-sub">Built for <b>Android 8.0+ smartphones</b>. Every new signup includes a <b>15-Day Free Enterprise Trial</b> (no card required) before choosing Starter, Pro Trader, or Enterprise Desk.</p>
       </div>
 
       <div class="sale-banner" id="saleBannerBox">
@@ -1143,7 +1138,7 @@
   <section class="section" id="android">
     <div class="container grid-2 reveal" style="align-items:center;">
       <div>
-        <span class="badge b-green" id="apkVerBadge">NATIVE ANDROID APK v12.14</span>
+        <span class="badge b-green" id="apkVerBadge">NATIVE ANDROID APK</span>
         <h2 class="sec-title" style="text-align:left;">How to Start in 3 Simple Steps</h2>
         <p style="color:var(--text-2); margin-bottom:18px;">Download the Android app, sign in with your 6-digit Email OTP to unlock your <b>15-day free Enterprise trial</b> (boots safely in Paper Mode), and connect your broker whenever you are ready.</p>
         <div class="dl-strip-3">
@@ -1153,7 +1148,7 @@
             </span>
             <span style="min-width:0;">
               <div style="font-size:12.5px; font-weight:800; color:#fff;">GitHub Releases</div>
-              <div style="font-size:10.5px; color:var(--green); font-weight:700;" id="stripGithubVer">Latest v12.17 • Instant</div>
+              <div style="font-size:10.5px; color:var(--green); font-weight:700;" id="stripGithubVer">Latest Release • Instant</div>
             </span>
           </button>
           <button type="button" class="dl-strip-btn" onclick="openDownloadSource('phonepe')">
@@ -1176,8 +1171,8 @@
           </button>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="btnDownloadApkMain" onclick="downloadAndroidApk()">Choose Download Source (v12.17)</button>
-          <button class="btn" onclick="openIosModal()">iPhone / iOS Status &amp; Waitlist</button>
+          <button class="btn btn-primary" id="btnDownloadApkMain" onclick="downloadAndroidApk()">Choose Download Source</button>
+          
           <a class="btn" href="/guide.html">Read Setup &amp; 9-Broker Guide &rarr;</a>
           <button class="btn btn-success" onclick="openDryDemo('desk')">Try Interactive Dry Demo</button>
         </div>
@@ -1402,11 +1397,11 @@
             <div class="panel">
               <h3 style="margin-bottom:8px;">Ready for Live Trading?</h3>
               <p style="font-size:13px; color:var(--text-2); line-height:1.65; margin-bottom:14px;">
-                This website desk is an interactive dry-demo preview. For live NSE feeds, live NSE v3 Option Chain, and broker execution, install the <b id="demoApkVerTxt">Native Android APK (v12.14)</b> and activate your license key inside the app.
+                This website desk is an interactive dry-demo preview. For live NSE feeds, live NSE v3 Option Chain, and broker execution, install the <b id="demoApkVerTxt">Native Android APK</b> and activate your license key inside the app.
               </p>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn btn-primary" id="btnDownloadApkDemo" onclick="downloadAndroidApk()">Download Android APK (v12.14)</button>
-                <button class="btn" onclick="openIosModal()">iPhone / iOS App</button>
+                <button class="btn btn-primary" id="btnDownloadApkDemo" onclick="downloadAndroidApk()">Download Android APK</button>
+                
                 <button class="btn btn-danger" onclick="zeroTraceWipeWeb()">Clear Browser Data</button>
               </div>
             </div>
@@ -1414,56 +1409,6 @@
         </div>
 
         </div>
-    </div>
-  </div>
-</div>
-
-<!-- IPHONE / IOS PLATFORM STATUS & TESTFLIGHT WAITLIST MODAL -->
-<div class="modal-bg" id="iosModal" onclick="if(event.target===this) closeIosModal()">
-  <div class="modal-box" style="max-width:520px; border-color:var(--amber);">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <h2 style="margin:0;">AstraTrade Pro for iPhone &amp; iPad (iOS)</h2>
-      <button class="btn btn-sm" type="button" onclick="closeIosModal()">&times;</button>
-    </div>
-
-    <div style="background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.5); border-radius:11px; padding:11px 13px; margin-bottom:14px; font-size:12.5px; color:#fef3c7; line-height:1.5;">
-      <b>Important — Android 8.0+ Required Today:</b> AstraTrade Pro&rsquo;s live trading engine (live NSE feeds, Option Chain OI, Risk Firewall &amp; 9-broker execution) currently runs on <b>Android phones only</b>. The iPhone / iPad version is <b>not live yet</b> — please do not purchase a paid plan unless you have an Android phone.
-    </div>
-
-    <div class="panel" style="background:#060b17; padding:14px; margin-bottom:14px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-        <b style="font-size:13.5px; color:#fff;">1. Preview Simulated UI Demo on Safari (&#8377;0)</b>
-        <span class="badge b-blue">SIMULATED DEMO ONLY</span>
-      </div>
-      <p style="font-size:12px; color:var(--text-2); margin:0 0 10px; line-height:1.5;">
-        You can explore the simulated interface preview right in Safari on iPhone (sample data only — no live broker connection).
-      </p>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-sm" type="button" onclick="closeIosModal(); openDryDemo('desk');">Open Simulated UI Demo &rarr;</button>
-      </div>
-    </div>
-
-    <div class="panel" style="background:#060b17; padding:14px; margin:0;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-        <b style="font-size:13.5px; color:#fff;">2. Join Native iOS App Store / TestFlight Waitlist</b>
-        <span class="badge b-amber">COMING SOON</span>
-      </div>
-      <p style="font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.45;">
-        Leave your email below and we will notify you as soon as the iPhone / iPad build is ready for TestFlight &amp; App Store launch.
-      </p>
-      <form onsubmit="submitIosWaitlist(event)">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div>
-            <label>Your Name</label>
-            <input id="iosWaitName" placeholder="Full Name" />
-          </div>
-          <div>
-            <label>Email Address</label>
-            <input id="iosWaitEmail" type="email" required placeholder="you@example.com" />
-          </div>
-        </div>
-        <button class="btn btn-primary" type="submit" id="btnIosWaitSubmit" style="width:100%; margin-top:4px;">Notify Me When iOS Launches &rarr;</button>
-      </form>
     </div>
   </div>
 </div>
@@ -1526,7 +1471,7 @@
     <p style="font-size:13px; color:var(--text-2); margin-bottom:12px;" id="purDesc"></p>
 
     <div id="purPlatformNotice" style="background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.42); border-radius:11px; padding:10px 12px; margin-bottom:12px; font-size:12px; color:#e0f2fe; line-height:1.45;">
-      <b>Platform Requirement — Android 8.0+ Only:</b> AstraTrade Pro runs natively on <b>Android smartphones</b> (iPhone / iPad is not live yet).
+      <b>Platform Requirement:</b> AstraTrade Pro runs natively on <b>Android 8.0+ smartphones</b>.
     </div>
 
     <div class="panel" style="background:#060b17; margin-bottom:12px; padding:14px;">
@@ -1541,7 +1486,7 @@
 
     <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; color:var(--text-2); font-size:11.5px; margin-bottom:9px; line-height:1.45;">
       <input id="purAndroidConfirmChk" type="checkbox" style="width:auto; margin:3px 0 0 0; flex-shrink:0;" />
-      <span>I confirm I have an <b>Android 8.0+ smartphone</b> to run AstraTrade Pro (not an iPhone / iPad).</span>
+      <span>I confirm I have an <b>Android 8.0+ smartphone</b> to run AstraTrade Pro.</span>
     </label>
 
     <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer; color:var(--text-2); font-size:11.5px; margin-bottom:12px; line-height:1.45;">
@@ -1551,7 +1496,7 @@
 
     <div style="display:flex; flex-direction:column; gap:8px;">
       <button class="btn btn-primary" onclick="completePurchase()">Proceed to Payment</button>
-      <button class="btn btn-sm" onclick="closePurchase(); openIosModal();">Using an iPhone / iPad? Join iOS Waitlist &rarr;</button>
+      
       <button class="btn btn-sm" onclick="closePurchase()">Cancel</button>
     </div>
   </div>
@@ -1603,7 +1548,7 @@
         <div style="flex:1; min-width:0;">
           <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
             <b style="font-size:14.5px; color:#fff;">GitHub Official Release</b>
-            <span class="badge b-green" id="modalGithubBadge" style="font-size:9.5px; padding:2px 7px;">LATEST v12.17 • INSTANT</span>
+            <span class="badge b-green" id="modalGithubBadge" style="font-size:9.5px; padding:2px 7px;">LATEST RELEASE • INSTANT</span>
           </div>
           <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;">Direct signed APK — always gets the newest features &amp; fixes first without waiting for store queues.</div>
         </div>
@@ -1692,7 +1637,7 @@ const LAUNCH_CONFIG = {
   apkDownloadUrl: "https://github.com/aman15692/astratradepro-releases/releases/latest/download/AstraTrade-Pro.apk",
   phonepeStoreUrl: "https://www.phonepeappstore.com/apps/finance/astratrade-pro/com.astranfo.standalone/?page=details&id=com.astranfo.standalone",
   uptodownStoreUrl: "", // Paste your live Uptodown URL here once approved (e.g. https://astratrade-pro.en.uptodown.com/android)
-  latestVersion: "v12.17",
+  latestVersion: "",
   razorpayProUrl: "",
   razorpayEnterpriseUrl: "",
   supportEmail: "support@astratradepro.in",
@@ -1882,33 +1827,6 @@ setInterval(() => {
 }, 1000);
 setInterval(() => { if (autoSlideOn && document.getElementById("publicSite").style.display !== "none") stepSlide(1); }, 6000);
 
-// ===== IPHONE / IOS MODAL & WAITLIST CAPTURE =====
-function openIosModal() {
-  const em = document.getElementById("iosWaitEmail");
-  const nm = document.getElementById("iosWaitName");
-  if (st.user) {
-    if (em && !em.value) em.value = st.user.email || "";
-    if (nm && !nm.value) nm.value = st.user.name || "";
-  }
-  document.getElementById("iosModal")?.classList.add("show");
-}
-function closeIosModal() {
-  document.getElementById("iosModal")?.classList.remove("show");
-}
-async function submitIosWaitlist(e) {
-  if (e) e.preventDefault();
-  const email = (document.getElementById("iosWaitEmail")?.value || "").trim().toLowerCase();
-  const name = (document.getElementById("iosWaitName")?.value || "").trim() || email.split("@")[0];
-  if (!email || !email.includes("@")) return showToast("Please enter a valid email address.");
-  const btn = document.getElementById("btnIosWaitSubmit");
-  if (btn) { btn.disabled = true; btn.textContent = "Saving your spot..."; }
-  const res = await apiPostSafe("/register-user", { name, email, tier: "STARTER", source: "IOS_WAITLIST" });
-  if (btn) { btn.disabled = false; btn.innerHTML = "Notify Me for Native iOS App &rarr;"; }
-  if (res.offline) return showToast("Network error — please retry in a moment.");
-  closeIosModal();
-  showToast(`Saved! You're on the Native iOS TestFlight priority list (${email}).`);
-}
-
 // ===== PLAN COMPARISON MATRIX TOGGLE (SEBI-SAFE) =====
 function togglePlanCompare(forceState) {
   const el = document.getElementById("planCompareMatrix");
@@ -2095,13 +2013,6 @@ async function applyLicenseKey(lk) {
 }
 
 // ===== PURCHASE / CHECKOUT =====
-function isAppleIosDevice() {
-  const ua = navigator.userAgent || "";
-  const isIPhoneIPad = /iPhone|iPad|iPod/i.test(ua);
-  const isIPadOsDesktopUa = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
-  return isIPhoneIPad || isIPadOsDesktopUa;
-}
-
 function openPurchase(tier) {
   selectedPurchaseTier = tier;
   const p = PLANS[tier];
@@ -2109,20 +2020,6 @@ function openPurchase(tier) {
   document.getElementById("purDesc").textContent = p.desc;
   const androidChk = document.getElementById("purAndroidConfirmChk");
   if (androidChk) androidChk.checked = false;
-  const pNotice = document.getElementById("purPlatformNotice");
-  if (pNotice) {
-    if (isAppleIosDevice()) {
-      pNotice.style.background = "rgba(244,63,94,0.16)";
-      pNotice.style.borderColor = "rgba(244,63,94,0.6)";
-      pNotice.style.color = "#fecdd3";
-      pNotice.innerHTML = "<b>&#9888;&#65039; iPhone / iPad Detected — Android Phone Required:</b> AstraTrade Pro&rsquo;s live app does <b>NOT</b> run on iPhone/iOS yet. Do not pay unless you also own an <b>Android 8.0+ phone</b>.";
-    } else {
-      pNotice.style.background = "rgba(56,189,248,0.10)";
-      pNotice.style.borderColor = "rgba(56,189,248,0.42)";
-      pNotice.style.color = "#e0f2fe";
-      pNotice.innerHTML = "<b>Platform Requirement — Android 8.0+ Only:</b> AstraTrade Pro runs natively on <b>Android smartphones</b> (iPhone / iPad is not live yet).";
-    }
-  }
   const priceEl = document.getElementById("purPrice");
   if (p.price === null || Number.isNaN(Number(p.price))) {
     priceEl.textContent = "Loading live price...";
@@ -2155,7 +2052,7 @@ function renderPurchaseModalPrice(p) {
 function closePurchase() { document.getElementById("purchaseModal").classList.remove("show"); }
 
 function completePurchase() {
-  if (!document.getElementById("purAndroidConfirmChk")?.checked) return showToast("Please confirm you have an Android 8.0+ phone first (iPhone/iOS is not supported yet).");
+  if (!document.getElementById("purAndroidConfirmChk")?.checked) return showToast("Please confirm you have an Android 8.0+ phone first.");
   if (!document.getElementById("purAgreeChk")?.checked) return showToast("Please tick the Terms & Refund Policy checkbox first.");
   const livePayUrl = selectedPurchaseTier === "ENTERPRISE" ? LAUNCH_CONFIG.razorpayEnterpriseUrl : LAUNCH_CONFIG.razorpayProUrl;
   if (livePayUrl) {
@@ -2419,9 +2316,9 @@ function downloadAndroidApk() {
     if (LAUNCH_CONFIG.apkDownloadUrl) window.open(LAUNCH_CONFIG.apkDownloadUrl, "_blank");
     return;
   }
-  const v = LAUNCH_CONFIG.latestVersion || "v12.17";
+  const v = LAUNCH_CONFIG.latestVersion;
   const gb = document.getElementById("modalGithubBadge");
-  if (gb) gb.textContent = `LATEST ${v.toUpperCase()} • INSTANT`;
+  if (gb) gb.textContent = v ? `LATEST ${v.toUpperCase()} • INSTANT` : "LATEST RELEASE • INSTANT";
   const hasUpto = Boolean(LAUNCH_CONFIG.uptodownStoreUrl && /^https?:\/\//i.test(LAUNCH_CONFIG.uptodownStoreUrl));
   const uc = document.getElementById("modalUptodownCard");
   const ub = document.getElementById("modalUptodownBadge");
@@ -2445,7 +2342,7 @@ function openDownloadSource(src) {
   if (src === "github") {
     closeDownloadModal();
     if (LAUNCH_CONFIG.apkDownloadUrl) window.open(LAUNCH_CONFIG.apkDownloadUrl, "_blank", "noopener");
-    showToast(`Downloading latest signed APK (${LAUNCH_CONFIG.latestVersion || "v12.17"}) from GitHub Releases...`);
+    showToast(`Downloading latest signed APK${LAUNCH_CONFIG.latestVersion ? " (" + LAUNCH_CONFIG.latestVersion + ")" : ""} from GitHub Releases...`);
     return;
   }
   if (src === "phonepe") {
@@ -2519,17 +2416,7 @@ function applyAppConfigToUi(cfg) {
 
   if (cfg.apk_download_url) LAUNCH_CONFIG.apkDownloadUrl = cfg.apk_download_url;
   if (cfg.app_latest_version) {
-    const vStr = "v" + String(cfg.app_latest_version).replace(/^v/i, "");
-    LAUNCH_CONFIG.latestVersion = vStr;
-    const sg = document.getElementById("stripGithubVer"); if (sg) sg.textContent = `Latest ${vStr} • Instant`;
-    const vb = document.getElementById("apkVerBadge");
-    if (vb) vb.textContent = "NATIVE ANDROID APK " + vStr.toUpperCase();
-    const db = document.getElementById("btnDownloadApkMain");
-    if (db) db.textContent = `Download Android APK (${vStr})`;
-    const db2 = document.getElementById("btnDownloadApkDemo");
-    if (db2) db2.textContent = `Download Android APK (${vStr})`;
-    const dv = document.getElementById("demoApkVerTxt");
-    if (dv) dv.textContent = `Native Android APK (${vStr})`;
+    syncVersionLabels(cfg.app_latest_version);
   }
   if (cfg.billing_notice) {
     const sn = document.getElementById("sebiDynamicNotice");
@@ -2735,6 +2622,27 @@ function closeLegalModal() { document.getElementById("legalModal").classList.rem
 initSliderDots();
 renderOcRows("heroOcPreview", "NIFTY");
 syncWebsiteAuthUi();
+
+function syncVersionLabels(rawVer) {
+  const clean = String(rawVer || "").trim();
+  if (!clean) return;
+  const vStr = clean.startsWith("v") || clean.startsWith("V") ? ("v" + clean.slice(1)) : ("v" + clean);
+  LAUNCH_CONFIG.latestVersion = vStr;
+  const sg = document.getElementById("stripGithubVer");
+  if (sg) sg.textContent = `Latest ${vStr} • Instant`;
+  const vb = document.getElementById("apkVerBadge");
+  if (vb) vb.textContent = `NATIVE ANDROID APK ${vStr.toUpperCase()}`;
+  const db = document.getElementById("btnDownloadApkMain");
+  if (db) db.textContent = `Choose Download Source (${vStr})`;
+  const db2 = document.getElementById("btnDownloadApkDemo");
+  if (db2) db2.textContent = `Download Android APK (${vStr})`;
+  const dv = document.getElementById("demoApkVerTxt");
+  if (dv) dv.textContent = `Native Android APK (${vStr})`;
+  const gb = document.getElementById("modalGithubBadge");
+  if (gb) gb.textContent = `LATEST ${vStr.toUpperCase()} • INSTANT`;
+  document.querySelectorAll(".js-live-ver").forEach(el => { el.textContent = vStr; });
+}
+
 loadDynamicAppConfig();
 setTimeout(() => drawRealisticCandles("heroMiniChart", "NIFTY", "5m", true), 120);
 
@@ -2923,13 +2831,6 @@ async function loadAutoYouTubeFeed() {
     if (Math.abs(dx) > 40) stepRealShot(dx < 0 ? 1 : -1);
   }, { passive: true });
 })();
-// Show clear Android-only banner immediately if visitor opens astratradepro.in on iPhone/iPad
-try {
-  if (isAppleIosDevice()) {
-    const bar = document.getElementById("iosVisitorBar");
-    if (bar) bar.style.display = "block";
-  }
-} catch (_) {}
 
 </script>
 <script src="/support-bot.js" defer></script>
