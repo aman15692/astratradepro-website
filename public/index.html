@@ -510,6 +510,37 @@
     .user-pill { padding: 4px 8px 4px 5px; gap: 5px; }
     #navUserName { max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   }
+
+  /* === 3-PARTNER TRUSTED DOWNLOAD SELECTOR (PHONEPE / UPTODOWN / GITHUB) === */
+  .dl-partner-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 14px 0 6px; }
+  .dl-partner-card {
+    display: flex; align-items: center; gap: 13px; padding: 13px 14px;
+    border-radius: 14px; border: 1.5px solid var(--border-hi); background: var(--card-2);
+    color: var(--text); text-decoration: none; cursor: pointer; text-align: left; width: 100%;
+    transition: transform 0.16s, border-color 0.16s, background 0.16s, box-shadow 0.16s;
+  }
+  .dl-partner-card:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--card-hi); box-shadow: 0 12px 28px rgba(0,0,0,0.45); }
+  .dl-partner-card.featured {
+    background: linear-gradient(135deg, rgba(14,165,233,0.16), rgba(16,185,129,0.12), rgba(20,31,56,0.96));
+    border-color: rgba(56,189,248,0.65);
+  }
+  .dl-partner-card.pending { opacity: 0.78; border-style: dashed; }
+  .dl-ic-box {
+    width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dl-ic-phonepe { background: linear-gradient(135deg, #5f259f, #7c3aed); box-shadow: 0 6px 18px rgba(95,37,159,0.42); }
+  .dl-ic-uptodown { background: linear-gradient(135deg, #0284c7, #38bdf8); box-shadow: 0 6px 18px rgba(2,132,199,0.38); }
+  .dl-ic-github { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #475569; box-shadow: 0 6px 18px rgba(15,23,42,0.5); }
+  .dl-strip-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0 16px; }
+  .dl-strip-btn {
+    display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid var(--border-hi); background: var(--card-2); color: var(--text);
+    cursor: pointer; text-align: left; transition: 0.16s;
+  }
+  .dl-strip-btn:hover { border-color: var(--accent); background: var(--card-hi); transform: translateY(-2px); }
+  .dl-strip-btn.featured { border-color: rgba(56,189,248,0.6); background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(20,31,56,0.95)); }
+  @media (max-width: 720px) { .dl-strip-3 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -1115,8 +1146,37 @@
         <span class="badge b-green" id="apkVerBadge">NATIVE ANDROID APK v12.14</span>
         <h2 class="sec-title" style="text-align:left;">How to Start in 3 Simple Steps</h2>
         <p style="color:var(--text-2); margin-bottom:18px;">Download the Android app, sign in with your 6-digit Email OTP to unlock your <b>15-day free Enterprise trial</b> (boots safely in Paper Mode), and connect your broker whenever you are ready.</p>
+        <div class="dl-strip-3">
+          <button type="button" class="dl-strip-btn featured" onclick="openDownloadSource('github')">
+            <span class="dl-ic-box dl-ic-github" style="width:36px; height:36px; border-radius:10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            </span>
+            <span style="min-width:0;">
+              <div style="font-size:12.5px; font-weight:800; color:#fff;">GitHub Releases</div>
+              <div style="font-size:10.5px; color:var(--green); font-weight:700;" id="stripGithubVer">Latest v12.17 • Instant</div>
+            </span>
+          </button>
+          <button type="button" class="dl-strip-btn" onclick="openDownloadSource('phonepe')">
+            <span class="dl-ic-box dl-ic-phonepe" style="width:36px; height:36px; border-radius:10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#5f259f"/><text x="12" y="16.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900" font-family="sans-serif">पे</text></svg>
+            </span>
+            <span style="min-width:0;">
+              <div style="font-size:12.5px; font-weight:800; color:#fff;">PhonePe Appstore</div>
+              <div style="font-size:10.5px; color:var(--purple); font-weight:700;">Verified Indian Store</div>
+            </span>
+          </button>
+          <button type="button" class="dl-strip-btn" onclick="openDownloadSource('uptodown')">
+            <span class="dl-ic-box dl-ic-uptodown" style="width:36px; height:36px; border-radius:10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L4 11h5v8h6v-8h5L12 3z" transform="rotate(180 12 12)" fill="#ffffff"/></svg>
+            </span>
+            <span style="min-width:0;">
+              <div style="font-size:12.5px; font-weight:800; color:#fff;">Uptodown Store</div>
+              <div style="font-size:10.5px; color:var(--accent); font-weight:700;" id="stripUptodownSub">Antivirus-Scanned</div>
+            </span>
+          </button>
+        </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" id="btnDownloadApkMain" onclick="downloadAndroidApk()">Download Android APK (v12.14)</button>
+          <button class="btn btn-primary" id="btnDownloadApkMain" onclick="downloadAndroidApk()">Choose Download Source (v12.17)</button>
           <button class="btn" onclick="openIosModal()">iPhone / iOS Status &amp; Waitlist</button>
           <a class="btn" href="/guide.html">Read Setup &amp; 9-Broker Guide &rarr;</a>
           <button class="btn btn-success" onclick="openDryDemo('desk')">Try Interactive Dry Demo</button>
@@ -1523,6 +1583,70 @@
   </div>
 </div>
 
+<!-- 3-PARTNER TRUSTED DOWNLOAD MODAL (GITHUB / PHONEPE / UPTODOWN) -->
+<div class="modal-bg" id="downloadStoreModal" onclick="if(event.target===this) closeDownloadModal()">
+  <div class="modal-box" style="max-width:520px; border-color:var(--accent);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <h2 style="margin:0; font-size:19px;">Choose Your Trusted Download Source</h2>
+      <button class="btn btn-sm" type="button" onclick="closeDownloadModal()">&times;</button>
+    </div>
+    <p style="font-size:12.5px; color:var(--text-2); margin:0 0 12px; line-height:1.5;">
+      All 3 sources install the exact same signed <b>AstraTrade Pro</b> Android app (<code>com.astranfo.standalone</code>). Pick <b>GitHub</b> for the newest release immediately, or an official store partner for store-managed installs.
+    </p>
+
+    <div class="dl-partner-grid">
+      <!-- 1. GITHUB RELEASES (LATEST INSTANT) -->
+      <button type="button" class="dl-partner-card featured" onclick="openDownloadSource('github')">
+        <span class="dl-ic-box dl-ic-github">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        </span>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <b style="font-size:14.5px; color:#fff;">GitHub Official Release</b>
+            <span class="badge b-green" id="modalGithubBadge" style="font-size:9.5px; padding:2px 7px;">LATEST v12.17 • INSTANT</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;">Direct signed APK — always gets the newest features &amp; fixes first without waiting for store queues.</div>
+        </div>
+        <span style="font-size:16px; color:var(--accent); font-weight:900;">&rarr;</span>
+      </button>
+
+      <!-- 2. PHONEPE APPSTORE -->
+      <button type="button" class="dl-partner-card" onclick="openDownloadSource('phonepe')">
+        <span class="dl-ic-box dl-ic-phonepe">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#5f259f"/><text x="12" y="16.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900" font-family="sans-serif">पे</text></svg>
+        </span>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <b style="font-size:14.5px; color:#fff;">PhonePe Appstore</b>
+            <span class="badge b-purple" style="font-size:9.5px; padding:2px 7px;">VERIFIED INDIAN STORE</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;">Install directly via PhonePe Appstore with zero browser APK warnings. (Updates roll out after store review.)</div>
+        </div>
+        <span style="font-size:16px; color:var(--purple); font-weight:900;">&rarr;</span>
+      </button>
+
+      <!-- 3. UPTODOWN APP STORE -->
+      <button type="button" class="dl-partner-card" id="modalUptodownCard" onclick="openDownloadSource('uptodown')">
+        <span class="dl-ic-box dl-ic-uptodown">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3L4 11h5v8h6v-8h5L12 3z" transform="rotate(180 12 12)" fill="#ffffff"/></svg>
+        </span>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <b style="font-size:14.5px; color:#fff;">Uptodown App Store</b>
+            <span class="badge b-amber" id="modalUptodownBadge" style="font-size:9.5px; padding:2px 7px;">IN REVIEW</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-2); margin-top:3px;" id="modalUptodownDesc">Antivirus-verified global Android catalog. Currently pending editorial review — use PhonePe or GitHub meanwhile.</div>
+        </div>
+        <span style="font-size:16px; color:var(--accent); font-weight:900;">&rarr;</span>
+      </button>
+    </div>
+
+    <div style="font-size:11px; color:var(--muted); margin-top:10px; line-height:1.45; border-top:1px solid var(--border); padding-top:9px;">
+      <b>Tip:</b> Even if you install an earlier version from PhonePe Appstore, AstraTrade Pro&rsquo;s built-in <b>Auto-Updater</b> lets you upgrade to the latest release in 1 tap inside the app.
+    </div>
+  </div>
+</div>
+
 <!-- LEGAL MODAL -->
 <div class="modal-bg" id="legalModal" onclick="if(event.target===this) closeLegalModal()">
   <div class="modal-box" style="max-width:640px; border-color:var(--amber);">
@@ -1566,7 +1690,9 @@
 // ===== LIVE STOREFRONT CONFIG (ZERO SECRETS IN BROWSER!) =====
 const LAUNCH_CONFIG = {
   apkDownloadUrl: "https://github.com/aman15692/astratradepro-releases/releases/latest/download/AstraTrade-Pro.apk",
-  latestVersion: "v12.14",
+  phonepeStoreUrl: "https://www.phonepeappstore.com/apps/finance/astratrade-pro/com.astranfo.standalone/?page=details&id=com.astranfo.standalone",
+  uptodownStoreUrl: "", // Paste your live Uptodown URL here once approved (e.g. https://astratrade-pro.en.uptodown.com/android)
+  latestVersion: "v12.17",
   razorpayProUrl: "",
   razorpayEnterpriseUrl: "",
   supportEmail: "support@astratradepro.in",
@@ -2288,7 +2414,55 @@ function renderOcRows(targetId, sym = "NIFTY") {
 }
 
 function downloadAndroidApk() {
-  if (LAUNCH_CONFIG.apkDownloadUrl) window.open(LAUNCH_CONFIG.apkDownloadUrl, "_blank");
+  const modal = document.getElementById("downloadStoreModal");
+  if (!modal) {
+    if (LAUNCH_CONFIG.apkDownloadUrl) window.open(LAUNCH_CONFIG.apkDownloadUrl, "_blank");
+    return;
+  }
+  const v = LAUNCH_CONFIG.latestVersion || "v12.17";
+  const gb = document.getElementById("modalGithubBadge");
+  if (gb) gb.textContent = `LATEST ${v.toUpperCase()} • INSTANT`;
+  const hasUpto = Boolean(LAUNCH_CONFIG.uptodownStoreUrl && /^https?:\/\//i.test(LAUNCH_CONFIG.uptodownStoreUrl));
+  const uc = document.getElementById("modalUptodownCard");
+  const ub = document.getElementById("modalUptodownBadge");
+  const ud = document.getElementById("modalUptodownDesc");
+  if (uc) uc.classList.toggle("pending", !hasUpto);
+  if (ub) {
+    ub.textContent = hasUpto ? "ANTIVIRUS VERIFIED" : "REVIEW PENDING";
+    ub.className = "badge " + (hasUpto ? "b-blue" : "b-amber");
+  }
+  if (ud) {
+    ud.textContent = hasUpto
+      ? "Antivirus-scanned Android mirror verified by Uptodown."
+      : "Submitted & pending Uptodown editorial review — download from GitHub (Latest) or PhonePe Appstore right now.";
+  }
+  modal.classList.add("show");
+}
+function closeDownloadModal() {
+  document.getElementById("downloadStoreModal")?.classList.remove("show");
+}
+function openDownloadSource(src) {
+  if (src === "github") {
+    closeDownloadModal();
+    if (LAUNCH_CONFIG.apkDownloadUrl) window.open(LAUNCH_CONFIG.apkDownloadUrl, "_blank", "noopener");
+    showToast(`Downloading latest signed APK (${LAUNCH_CONFIG.latestVersion || "v12.17"}) from GitHub Releases...`);
+    return;
+  }
+  if (src === "phonepe") {
+    closeDownloadModal();
+    if (LAUNCH_CONFIG.phonepeStoreUrl) window.open(LAUNCH_CONFIG.phonepeStoreUrl, "_blank", "noopener");
+    showToast("Opening verified AstraTrade Pro listing on PhonePe Appstore...");
+    return;
+  }
+  if (src === "uptodown") {
+    if (LAUNCH_CONFIG.uptodownStoreUrl && /^https?:\/\//i.test(LAUNCH_CONFIG.uptodownStoreUrl)) {
+      closeDownloadModal();
+      window.open(LAUNCH_CONFIG.uptodownStoreUrl, "_blank", "noopener");
+      showToast("Opening AstraTrade Pro on Uptodown App Store...");
+    } else {
+      showToast("Uptodown listing is currently under review — please use GitHub (Latest) or PhonePe Appstore meanwhile.");
+    }
+  }
 }
 function openSignalDemoModal() { document.getElementById("sigModal").classList.add("show"); }
 function zeroTraceWipeWeb() {
@@ -2347,6 +2521,7 @@ function applyAppConfigToUi(cfg) {
   if (cfg.app_latest_version) {
     const vStr = "v" + String(cfg.app_latest_version).replace(/^v/i, "");
     LAUNCH_CONFIG.latestVersion = vStr;
+    const sg = document.getElementById("stripGithubVer"); if (sg) sg.textContent = `Latest ${vStr} • Instant`;
     const vb = document.getElementById("apkVerBadge");
     if (vb) vb.textContent = "NATIVE ANDROID APK " + vStr.toUpperCase();
     const db = document.getElementById("btnDownloadApkMain");
