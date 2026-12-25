@@ -17,7 +17,7 @@ import {
 const DEPT_SENDERS = {
   support:    { email: EMAIL_DIRECTORY.support,    name: "AstraTrade Pro Support" },
   activation: { email: EMAIL_DIRECTORY.activation, name: "AstraTrade Pro Activation" },
-  billing:    { email: EMAIL_DIRECTORY.billing,    name: "AstraTrade Pro Billing" },
+  billing:    { email: EMAIL_DIRECTORY.support,    name: "AstraTrade Pro Support" },
   contact:    { email: EMAIL_DIRECTORY.contact,    name: "AstraTrade Pro Team" },
   admin:      { email: EMAIL_DIRECTORY.admin,      name: "AstraTrade Pro Admin" }
 };
@@ -43,6 +43,15 @@ function normalizeTrialInput(raw) {
       raw?.headline ||
       `Sign up free with Email OTP and unlock ${daysNum} Days of ${safeTier === "PRO" ? "Pro Trader" : "Enterprise Desk"} automatically — no card required.`
     ).trim().slice(0, 220)
+  };
+}
+
+function extractStoreLinks(cfgRow) {
+  const sb = (cfgRow?.sale_banner && typeof cfgRow.sale_banner === "object") ? cfgRow.sale_banner : {};
+  const sl = (sb.store_links && typeof sb.store_links === "object") ? sb.store_links : {};
+  return {
+    phonepe_store_url: String(cfgRow?.phonepe_store_url || sl.phonepe_store_url || "").trim(),
+    uptodown_store_url: String(cfgRow?.uptodown_store_url || sl.uptodown_store_url || "").trim()
   };
 }
 
@@ -130,7 +139,7 @@ export async function onRequest(context) {
         total_tickets: tickets.length
       },
       signup_trial: extractSignupTrialConfig(cfgRow),
-      app_latest_version: cfgRow?.app_latest_version || "12.14"
+      app_latest_version: cfgRow?.app_latest_version || "12.17"
     });
   }
 
@@ -167,7 +176,7 @@ export async function onRequest(context) {
     if (!r.ok || !Array.isArray(r.data) || !r.data.length) {
       return jsonResp({ error: "app_config production row not found. Run supabase_schema.sql first." }, 404);
     }
-    const cfg = r.data[0];
+    const cfg = { ...r.data[0], ...extractStoreLinks(r.data[0]) };
     return jsonResp({ ok: true, config: cfg, signup_trial: extractSignupTrialConfig(cfg) });
   }
 
@@ -216,7 +225,12 @@ export async function onRequest(context) {
     if (body.apk_download_url) patchPayload.apk_download_url = String(body.apk_download_url).trim();
     if (body.billing_notice !== undefined) patchPayload.billing_notice = String(body.billing_notice || "").trim();
 
-    if (body.sale_banner !== undefined || body.signup_trial !== undefined) {
+    if (
+      body.sale_banner !== undefined ||
+      body.signup_trial !== undefined ||
+      body.phonepe_store_url !== undefined ||
+      body.uptodown_store_url !== undefined
+    ) {
       const curRes = await supaFetch(env, "app_config?id=eq.production&select=sale_banner");
       const prevBanner = (curRes.ok && Array.isArray(curRes.data) && curRes.data[0]?.sale_banner && typeof curRes.data[0].sale_banner === "object")
         ? { ...curRes.data[0].sale_banner }
@@ -226,6 +240,12 @@ export async function onRequest(context) {
         : { ...prevBanner };
       if (body.signup_trial && typeof body.signup_trial === "object") {
         nextBanner.signup_trial = normalizeTrialInput(body.signup_trial);
+      }
+      if (body.phonepe_store_url !== undefined || body.uptodown_store_url !== undefined) {
+        const prevLinks = (prevBanner.store_links && typeof prevBanner.store_links === "object") ? { ...prevBanner.store_links } : {};
+        if (body.phonepe_store_url !== undefined) prevLinks.phonepe_store_url = String(body.phonepe_store_url || "").trim().slice(0, 400);
+        if (body.uptodown_store_url !== undefined) prevLinks.uptodown_store_url = String(body.uptodown_store_url || "").trim().slice(0, 400);
+        nextBanner.store_links = prevLinks;
       }
       patchPayload.sale_banner = nextBanner;
     }
@@ -244,7 +264,8 @@ export async function onRequest(context) {
       });
     }
     if (!r.ok) return jsonResp({ error: "Failed to update app_config", details: r.data }, 500);
-    const updatedRow = Array.isArray(r.data) ? r.data[0] : r.data;
+    const rawUpdated = Array.isArray(r.data) ? r.data[0] : r.data;
+    const updatedRow = rawUpdated ? { ...rawUpdated, ...extractStoreLinks(rawUpdated) } : rawUpdated;
     return jsonResp({ ok: true, config: updatedRow, signup_trial: extractSignupTrialConfig(updatedRow) });
   }
 
@@ -561,6 +582,51 @@ export async function onRequest(context) {
       email_status: mailRes.status || 0,
       email_error: mailRes.error || ""
     });
+  }
+
+  // 16. Permanently Delete User(s) from Supabase (Single or Bulk)
+  if (action === "delete_user") {
+    const rawList = Array.isArray(body.emails)
+      ? body.emails
+      : (body.email ? [body.email] : []);
+    const emails = [...new Set(rawList.map(e => String(e || "").trim().toLowerCase()).filter(e => e.includes("@")))].slice(0, 50);
+    if (!emails.length) return jsonResp({ error: "Valid email is required." }, 400);
+
+    let deletedCount = 0;
+    const errors = [];
+    for (const em of emails) {
+      const delRes = await supaFetch(env, `users?email=eq.${encodeURIComponent(em)}`, {
+        method: "DELETE",
+        headers: { "Prefer": "return=minimal" }
+      });
+      if (delRes.ok) {
+        deletedCount++;
+        // Best-effort cleanup of any pending email OTP records for this email
+        try {
+          await supaFetch(env, `email_otps?email=eq.${encodeURIComponent(em)}`, { method: "DELETE" });
+        } catch {}
+      } else {
+        errors.push({ email: em, error: delRes.data || `HTTP ${delRes.status}` });
+      }
+    }
+    if (deletedCount === 0) {
+      return jsonResp({ ok: false, error: "Failed to delete user from Supabase.", details: errors }, 500);
+    }
+    return jsonResp({ ok: true, deleted_count: deletedCount, emails, errors });
+  }
+
+  // 17. Permanently Delete Support Ticket from Supabase
+  if (action === "delete_ticket") {
+    const ticketId = String(body.ticket_id || "").trim();
+    if (!ticketId) return jsonResp({ error: "ticket_id is required." }, 400);
+    const delRes = await supaFetch(env, `support_tickets?ticket_id=eq.${encodeURIComponent(ticketId)}`, {
+      method: "DELETE",
+      headers: { "Prefer": "return=minimal" }
+    });
+    if (!delRes.ok) {
+      return jsonResp({ ok: false, error: "Failed to delete ticket from Supabase.", details: delRes.data }, 500);
+    }
+    return jsonResp({ ok: true, ticket_id: ticketId, deleted: true });
   }
 
   return jsonResp({ error: "Unknown action" }, 400);

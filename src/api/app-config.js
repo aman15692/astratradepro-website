@@ -22,13 +22,18 @@ export async function onRequest(context) {
     if (r.ok && Array.isArray(r.data) && r.data.length > 0) {
       const row = r.data[0];
       const signup_trial = extractSignupTrialConfig(row);
+      const storeLinks = (row.sale_banner && typeof row.sale_banner === "object" && row.sale_banner.store_links && typeof row.sale_banner.store_links === "object")
+        ? row.sale_banner.store_links
+        : {};
       return jsonResp({
         ok: true,
         source: "supabase",
         ...clock,
         app_min_version: row.app_min_version || "12.5",
-        app_latest_version: row.app_latest_version || "12.14",
+        app_latest_version: row.app_latest_version || "12.17",
         apk_download_url: row.apk_download_url || "https://github.com/aman15692/astratradepro-releases/releases/latest/download/AstraTrade-Pro.apk",
+        phonepe_store_url: row.phonepe_store_url || storeLinks.phonepe_store_url || "",
+        uptodown_store_url: row.uptodown_store_url || storeLinks.uptodown_store_url || "",
         billing_notice: row.billing_notice || "",
         sale_banner: row.sale_banner || null,
         signup_trial,
