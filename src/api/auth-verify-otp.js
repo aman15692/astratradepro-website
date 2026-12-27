@@ -108,8 +108,8 @@ export async function onRequest(context) {
   const nowIso = new Date().toISOString();
 
   const finalName = (
-    inputName ||
     String(existing?.name || "").trim() ||
+    inputName ||
     String(row.pending_name || "").trim() ||
     email.split("@")[0]
   ).slice(0, 64);
@@ -180,6 +180,7 @@ export async function onRequest(context) {
   if (existing) {
     const patchBody = {
       name: finalName,
+      source: trialGranted ? finalSource : (source || existing.source || "WEBSITE"),
       last_seen_at: nowIso,
       updated_at: nowIso
     };
@@ -187,7 +188,6 @@ export async function onRequest(context) {
       patchBody.tier = finalTier;
       patchBody.license_key = finalKey;
       patchBody.expires_at = finalExpires || null;
-      if (trialGranted) patchBody.source = finalSource;
     }
     await supaFetch(env, `users?email=eq.${encodeURIComponent(email)}`, {
       method: "PATCH",
