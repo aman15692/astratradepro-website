@@ -13,7 +13,7 @@ binding = "MARKET_CACHE"
 id = "5c55a0cdd6ee465fa0ffb0a963b4b975"
 
 [triggers]
-crons = ["*/2 3-10 * * 1-5"]
+crons = ["*/2 3-10 * * MON-FRI"]
 
 [observability.logs]
 enabled = true
