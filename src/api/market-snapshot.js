@@ -7,6 +7,19 @@ const NSE_HEADERS = {
   "Referer": "https://www.nseindia.com/"
 };
 
+// Core NSE equity pool (Nifty 50, Bank Nifty, Fin Nifty, IT, Midcap & Under-₹100 movers)
+const YAHOO_NSE_FALLBACK_SYMBOLS = [
+  "RELIANCE", "TCS", "HDFCBANK", "ICICIBANK", "INFY", "SBIN", "BHARTIARTL", "ITC",
+  "LT", "BAJFINANCE", "KOTAKBANK", "AXISBANK", "HINDUNILVR", "SUNPHARMA", "MARUTI",
+  "NTPC", "TMPV", "TITAN", "ULTRACEMCO", "WIPRO", "HCLTECH", "TECHM", "POWERGRID",
+  "ONGC", "COALINDIA", "TATASTEEL", "JSWSTEEL", "ADANIENT", "ADANIPORTS", "M&M",
+  "BAJAJFINSV", "ASIANPAINT", "DRREDDY", "CIPLA", "APOLLOHOSP", "DIVISLAB", "EICHERMOT",
+  "HEROMOTOCO", "INDUSINDBK", "BANKBARODA", "PNB", "CANBK", "FEDERALBNK", "IDFCFIRSTB",
+  "AUBANK", "SHRIRAMFIN", "CHOLAFIN", "SBILIFE", "PFC", "RECLTD", "BEL", "HAL",
+  "SUZLON", "YESBANK", "IDEA", "IRFC", "RVNL", "NHPC", "SJVN", "UCOBANK",
+  "CENTRALBK", "IOB", "MAHABANK", "JPPOWER", "GTLINFRA", "NBCC"
+];
+
 async function getNseCookieHeader() {
   try {
     const homeRes = await fetch("https://www.nseindia.com/", {
@@ -28,22 +41,32 @@ async function getNseCookieHeader() {
 }
 
 async function fetchYahooSingle(ticker) {
-  try {
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=5d`;
-    const res = await fetch(url, {
-      headers: { "User-Agent": "Mozilla/5.0", "Accept": "application/json" }
-    });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const meta = data?.chart?.result?.[0]?.meta || {};
-    const lp = Number(meta.regularMarketPrice || 0);
-    const pc = Number(meta.chartPreviousClose || meta.previousClose || 0);
-    if (lp <= 0) return null;
-    const chg = pc > 0 ? Number((((lp - pc) / pc) * 100).toFixed(2)) : 0;
-    return { ltp: Number(lp.toFixed(2)), change_pct: chg };
-  } catch (_) {
-    return null;
+  for (const host of ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]) {
+    try {
+      const url = `https://${host}/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1d&range=5d`;
+      const res = await fetch(url, {
+        headers: { "User-Agent": "Mozilla/5.0", "Accept": "application/json" }
+      });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const meta = data?.chart?.result?.[0]?.meta || {};
+      let lp = Number(meta.regularMarketPrice || 0);
+      let pc = Number(meta.chartPreviousClose || meta.previousClose || 0);
+      if (lp <= 0) {
+        const closes = (data?.chart?.result?.[0]?.indicators?.quote?.[0]?.close || [])
+          .map(Number)
+          .filter((n) => n > 0);
+        if (closes.length > 0) {
+          lp = closes[closes.length - 1];
+          if (closes.length >= 2 && pc <= 0) pc = closes[closes.length - 2];
+        }
+      }
+      if (lp <= 0) continue;
+      const chg = pc > 0 ? Number((((lp - pc) / pc) * 100).toFixed(2)) : 0;
+      return { ltp: Number(lp.toFixed(2)), change_pct: chg };
+    } catch (_) {}
   }
+  return null;
 }
 
 export async function refreshMarketSnapshot(env) {
@@ -56,8 +79,9 @@ export async function refreshMarketSnapshot(env) {
 
   const cookie = await getNseCookieHeader();
   const hdrs = cookie ? { ...NSE_HEADERS, Cookie: cookie } : NSE_HEADERS;
+  let equityCount = 0;
 
-  // 1. NIFTY 500 + NIFTY 50 + NIFTY BANK constituents (Top Movers, Under ₹100 & 6-sector Heatmaps)
+  // 1. Try NSE single-call index constituent endpoints first
   for (const idx of ["NIFTY 500", "NIFTY 50", "NIFTY BANK"]) {
     try {
       const url = `https://www.nseindia.com/api/equity-stockIndices?index=${encodeURIComponent(idx)}`;
@@ -72,9 +96,28 @@ export async function refreshMarketSnapshot(env) {
             ltp: Number(lp.toFixed(2)),
             change_pct: Number(Number(row?.pChange || 0).toFixed(2))
           };
+          equityCount++;
         }
       }
     } catch (_) {}
+  }
+
+  // 1B. Parallel Yahoo Finance (.NS) fallback when NSE blocks Cloudflare IP for stock constituents
+  if (equityCount < 20) {
+    const missingSyms = YAHOO_NSE_FALLBACK_SYMBOLS.filter((s) => !snapshot.quotes[s]);
+    // Run in 2 concurrent waves (~33 requests each) so Cloudflare Worker subrequest limits stay safe
+    for (let i = 0; i < missingSyms.length; i += 33) {
+      const chunk = missingSyms.slice(i, i + 33);
+      await Promise.all(
+        chunk.map(async (sym) => {
+          const q = await fetchYahooSingle(`${sym}.NS`);
+          if (q && q.ltp > 0) {
+            snapshot.quotes[sym] = q;
+            equityCount++;
+          }
+        })
+      );
+    }
   }
 
   // 2. Major Indian Indices & India VIX
@@ -118,8 +161,8 @@ export async function refreshMarketSnapshot(env) {
     })
   );
 
-  // Only overwrite KV when a valid batch succeeds so last-close data stays intact on transient blocks
-  if (Object.keys(snapshot.quotes).length > 20 && env.MARKET_CACHE) {
+  // Persist snapshot into ASTRA_MARKET_CACHE KV whenever at least 10 valid instruments are fetched
+  if (Object.keys(snapshot.quotes).length >= 10 && env.MARKET_CACHE) {
     await env.MARKET_CACHE.put("nse_snapshot_v1", JSON.stringify(snapshot));
   }
   return snapshot;
@@ -147,7 +190,7 @@ export async function onRequest(context) {
     } catch (_) {}
   }
 
-  if (!cached || !cached.quotes || Object.keys(cached.quotes).length === 0) {
+  if (!cached || !cached.quotes || Object.keys(cached.quotes).length < 25) {
     cached = await refreshMarketSnapshot(env);
   }
 
