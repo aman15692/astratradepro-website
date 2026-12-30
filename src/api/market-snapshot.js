@@ -118,7 +118,7 @@ export async function refreshMarketSnapshot(env) {
     })
   );
 
-  // Only overwrite KV when a valid batch succeeds so stale last-close data stays intact on transient blocks
+  // Only overwrite KV when a valid batch succeeds so last-close data stays intact on transient blocks
   if (Object.keys(snapshot.quotes).length > 20 && env.MARKET_CACHE) {
     await env.MARKET_CACHE.put("nse_snapshot_v1", JSON.stringify(snapshot));
   }
