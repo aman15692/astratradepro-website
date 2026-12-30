@@ -23,3 +23,13 @@ const ROUTES = {
   "/api/verify-license": verifyLicense,
   "/api/youtube-feed": youtubeFeed
 };
+
+export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(refreshMarketSnapshot(env));
+  },
+
+  async fetch(request, env, ctx) {
+    // ...keep your exact existing fetch() body unchanged...
+  }
+};
