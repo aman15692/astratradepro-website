@@ -15,6 +15,9 @@ id = "5c55a0cdd6ee465fa0ffb0a963b4b975"
 [triggers]
 crons = ["*/2 3-10 * * MON-FRI"]
 
+[ai]
+binding = "AI"
+
 [observability.logs]
 enabled = true
 invocation_logs = true
