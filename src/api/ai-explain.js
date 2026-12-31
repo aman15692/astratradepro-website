@@ -17,7 +17,7 @@ export async function onRequest(context) {
     const ctx = body?.context || {};
 
     const userPrompt = `Task: ${cardId}\nAnonymous Desk Telemetry: ${JSON.stringify(ctx).slice(0, 900)}`;
-    const aiResp = await env.AI.run("@cf/meta/llama-3.2-3b-instruct", {
+    const aiResp = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: userPrompt }
@@ -30,7 +30,10 @@ export async function onRequest(context) {
     if (!text) return jsonResp({ ok: false, error: "Empty AI reply" }, 502);
     return jsonResp({ ok: true, explanation: text }, 200, { "Cache-Control": "no-store" });
   } catch (err) {
-    // When free 10,000 daily Neurons are hit, return 429 so the phone seamlessly uses On-Device Co-Pilot
-    return jsonResp({ ok: false, error: "Free AI quota or network fallback" }, 429);
+    return jsonResp({
+      ok: false,
+      error: "Free AI quota or network fallback",
+      detail: String(err?.message || err).slice(0, 220)
+    }, 429);
   }
 }
