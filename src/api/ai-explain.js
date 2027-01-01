@@ -41,22 +41,13 @@ export async function onRequest(context) {
     if (!text) return jsonResp({ ok: false, error: "Empty AI reply" }, 502);
 
     return jsonResp(
-      {
-        ok: true,
-        card_id: cardId,
-        model: "llama-3.1-8b-instruct-fast",
-        explanation: text
-      },
+      { ok: true, card_id: cardId, model: "llama-3.1-8b-instruct-fast", explanation: text },
       200,
       { "Cache-Control": "no-store" }
     );
   } catch (err) {
     return jsonResp(
-      {
-        ok: false,
-        error: "Free AI quota or network fallback",
-        detail: String(err?.message || err).slice(0, 220)
-      },
+      { ok: false, error: "Free AI quota or network fallback", detail: String(err?.message || err).slice(0, 220) },
       429
     );
   }
